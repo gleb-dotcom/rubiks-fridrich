@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Метод Фридрих (CFOP) — Кубик Рубика 3×3</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #0f0f13;
+      --bg2: #16161d;
+      --card: #1c1c27;
+      --card-hover: #22222f;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --text-muted: #8888a0;
+      --accent: #6c5ce7;
+      --accent2: #a29bfe;
+      --yellow: #ffd32a;
+      --white: #ffffff;
+      --red: #e74c3c;
+      --orange: #e67e22;
+      --blue: #2980b9;
+      --green: #27ae60;
+      --cross-color: #3498db;
+      --f2l-color: #2ecc71;
+      --oll-color: #f1c40f;
+      --pll-color: #e74c3c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(108,92,231,0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(162,155,254,0.08) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(5deg); }
+      66% { transform: translate(-20px, 20px) rotate(-3deg); }
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent2), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      letter-spacing: -1px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cube-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 16px 24px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(108,92,231,0.1);
+    }
+
+    .nav-btn.active {
+      color: var(--accent2);
+      border-bottom-color: var(--accent);
+      background: rgba(108,92,231,0.05);
+    }
+
+    .nav-btn .nav-icon {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px;
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .step-badge.cross { background: rgba(52,152,219,0.2); color: var(--cross-color); }
+    .step-badge.f2l { background: rgba(46,204,113,0.2); color: var(--f2l-color); }
+    .step-badge.oll { background: rgba(241,196,15,0.2); color: var(--oll-color); }
+    .step-badge.pll { background: rgba(231,76,60,0.2); color: var(--pll-color); }
+
+    /* ===== ALGORITHM GRID ===== */
+    .alg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .alg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .alg-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(108,92,231,0.15);
+    }
+
+    .alg-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .alg-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .alg-number.oll-num { background: rgba(241,196,15,0.15); color: var(--oll-color); }
+    .alg-number.pll-num { background: rgba(231,76,60,0.15); color: var(--pll-color); }
+    .alg-number.f2l-num { background: rgba(46,204,113,0.15); color: var(--f2l-color); }
+    .alg-number.cross-num { background: rgba(52,152,219,0.15); color: var(--cross-color); }
+
+    .alg-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .alg-probability {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    /* ===== CUBE DIAGRAM ===== */
+    .cube-diagram {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .cube-face {
+      display: grid;
+      grid-template-columns: repeat(3, 28px);
+      grid-template-rows: repeat(3, 28px);
+      gap: 2px;
+    }
+
+    .cube-cell {
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .cube-cell.y { background: var(--yellow); }
+    .cube-cell.g { background: #666; }
+    .cube-cell.w { background: var(--white); }
+    .cube-cell.r { background: var(--red); }
+    .cube-cell.o { background: var(--orange); }
+    .cube-cell.b { background: var(--blue); }
+    .cube-cell.gr { background: var(--green); }
+
+    /* ===== ALGORITHM TEXT ===== */
+    .alg-text {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      background: rgba(108,92,231,0.1);
+      border: 1px solid rgba(108,92,231,0.2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--accent2);
+      word-break: break-all;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
+    }
+
+    .alg-text .move {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 1px;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+
+    .alg-text .move:hover {
+      background: rgba(108,92,231,0.3);
+    }
+
+    /* ===== FILTER BUTTONS ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      background: rgba(108,92,231,0.15);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* ===== SEARCH ===== */
+    .search-box {
+      width: 100%;
+      padding: 12px 18px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+      margin-bottom: 20px;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .search-box::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* ===== INTRO CARDS ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .intro-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .intro-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .intro-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .intro-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .intro-card .count {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ===== NOTATION TABLE ===== */
+    .notation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .notation-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notation-symbol {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent2);
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .notation-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== STEPS SECTION ===== */
+    .steps-timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .steps-timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--cross-color), var(--f2l-color), var(--oll-color), var(--pll-color));
+    }
+
+    .step-item {
+      position: relative;
+      margin-bottom: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .step-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 28px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+
+    .step-item.s1::before { background: var(--cross-color); }
+    .step-item.s2::before { background: var(--f2l-color); }
+    .step-item.s3::before { background: var(--oll-color); }
+    .step-item.s4::before { background: var(--pll-color); }
+
+    .step-item h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ===== TIP BOX ===== */
+    .tip-box {
+      background: rgba(108,92,231,0.08);
+      border: 1px solid rgba(108,92,231,0.2);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tip-box strong {
+      color: var(--accent2);
+    }
+
+    /* ===== CATEGORY HEADER ===== */
+    .category-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 30px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== STATS ===== */
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 16px 24px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      min-width: 120px;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      .alg-grid { grid-template-columns: 1fr; }
+      .nav-btn { padding: 12px 14px; font-size: 0.8rem; }
+      .nav-btn .nav-icon { font-size: 1.1rem; }
+      .intro-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .intro-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="cube-emoji">🟨🟧🟥</span>
+  <h1>Метод Фридрих (CFOP)</h1>
+  <p>Полный справочник алгоритмов для кубика Рубика 3×3</p>
+  <div class="stats-row" style="margin-top:25px">
+    <div class="stat-item">
+      <div class="stat-num" style="color:var(--cross-color)">4</div>
+      <div class="stat-label">Cross</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" style="color:var(--f2l-color)">41</div>
+      <div class="stat-label">F2L</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" style="color:var(--oll-color)">57</div>
+      <div class="stat-label">OLL</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" style="color:var(--pll-color)">21</div>
+      <div class="stat-label">PLL</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('overview')">
+      <span class="nav-icon">📖</span>Обзор
+    </button>
+    <button class="nav-btn" onclick="showSection('notation')">
+      <span class="nav-icon">🔤</span>Нотация
+    </button>
+    <button class="nav-btn" onclick="showSection('cross')">
+      <span class="nav-icon">➕</span>Cross
+    </button>
+    <button class="nav-btn" onclick="showSection('f2l')">
+      <span class="nav-icon">🧱</span>F2L
+    </button>
+    <button class="nav-btn" onclick="showSection('oll')">
+      <span class="nav-icon">🟡</span>OLL
+    </button>
+    <button class="nav-btn" onclick="showSection('pll')">
+      <span class="nav-icon">🔄</span>PLL
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <div id="overview" class="section active">
+    <div class="section-header">
+      <span class="step-badge cross">Метод CFOP</span>
+      <h2>Метод Джессики Фридрих</h2>
+      <p>Самый популярный скоростной метод сборки кубика Рубика 3×3. Состоит из 4 этапов: Cross → F2L → OLL → PLL. Используется большинством мировых рекордсменов.</p>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-card" onclick="showSection('cross')">
+        <div class="icon">➕</div>
+        <h3>Cross (Крест)</h3>
+        <p>Собираем белый крест на нижней грани, совмещая рёберные элементы с центрами</p>
+        <span class="count" style="background:rgba(52,152,219,0.2);color:var(--cross-color)">Этап 1</span>
+      </div>
+      <div class="intro-card" onclick="showSection('f2l')">
+        <div class="icon">🧱</div>
+        <h3>F2L (Первые два слоя)</h3>
+        <p>First Two Layers — одновременная вставка угла и ребра в нужный слот</p>
+        <span class="count" style="background:rgba(46,204,113,0.2);color:var(--f2l-color)">41 случай</span>
+      </div>
+      <div class="intro-card" onclick="showSection('oll')">
+        <div class="icon">🟡</div>
+        <h3>OLL (Ориентация)</h3>
+        <p>Orientation of the Last Layer — делаем всю верхнюю грань жёлтой за 1 алгоритм</p>
+        <span class="count" style="background:rgba(241,196,15,0.2);color:var(--oll-color)">57 случаев</span>
+      </div>
+      <div class="intro-card" onclick="showSection('pll')">
+        <div class="icon">🔄</div>
+        <h3>PLL (Перестановка)</h3>
+        <p>Permutation of the Last Layer — переставляем элементы последнего слоя на свои места</p>
+        <span class="count" style="background:rgba(231,76,60,0.2);color:var(--pll-color)">21 случай</span>
+      </div>
+    </div>
+
+    <div class="steps-timeline">
+      <div class="step-item s1">
+        <h3 style="color:var(--cross-color)">1. Cross — Белый Крест</h3>
+        <p>Собираем 4 белых рёберных элемента на нижней грани (D), совмещая их с центрами боковых граней. Крест собирается интуитивно, без формул. Топовые спидкуберы собирают его за 8 ходов и менее, планируя во время инспекции (15 секунд).</p>
+        <div class="tip-box">
+          <strong>💡 Совет:</strong> Практикуйтесь собирать крест вслепую после инспекции. Это один из ключевых навыков скоростной сборки.
+        </div>
+      </div>
+      <div class="step-item s2">
+        <h3 style="color:var(--f2l-color)">2. F2L — Первые два слоя</h3>
+        <p>Вставляем одновременно угловой и рёберный элемент в соответствующий слот. Всего 4 слота. Этот этап можно делать интуитивно, но знание алгоритмов сильно ускоряет сборку. 41 случай, но многие из них — зеркальные пары.</p>
+        <div class="tip-box">
+          <strong>💡 Совет:</strong> Начните с интуитивного F2L, потом постепенно заучивайте алгоритмы для сложных случаев.
+        </div>
+      </div>
+      <div class="step-item s3">
+        <h3 style="color:var(--oll-color)">3. OLL — Ориентация последнего слоя</h3>
+        <p>Ориентируем (поворачиваем) все элементы последнего слоя так, чтобы верхняя грань стала полностью жёлтой. 57 алгоритмов. Можно начать с упрощённого 2-Look OLL (всего 9 алгоритмов), а потом выучить полный OLL.</p>
+        <div class="tip-box">
+          <strong>💡 Совет:</strong> 2-Look OLL: сначала ориентируем рёбра (3 алга), потом углы (7 алгов). Это отличный промежуточный шаг!
+        </div>
+      </div>
+      <div class="step-item s4">
+        <h3 style="color:var(--pll-color)">4. PLL — Перестановка последнего слоя</h3>
+        <p>Переставляем все элементы последнего слоя на свои места одним алгоритмом. 21 случай. Можно начать с 2-Look PLL (6 алгоритмов): сначала переставляем углы, потом рёбра.</p>
+        <div class="tip-box">
+          <strong>💡 Совет:</strong> Алгоритмы PLL длинные, но их всего 21. Учите по 1-2 в неделю и через пару месяцев выучите все!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTATION ==================== -->
+  <div id="notation" class="section">
+    <div class="section-header">
+      <span class="step-badge cross">Основы</span>
+      <h2>🔤 Нотация вращений</h2>
+      <p>Стандартная международная нотация для описания ходов кубика Рубика</p>
+    </div>
+
+    <h3 class="category-header">Основные грани</h3>
+    <div class="notation-grid">
+      <div class="notation-item"><span class="notation-symbol">R</span><span class="notation-desc">Правая грань по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">R'</span><span class="notation-desc">Правая грань против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">R2</span><span class="notation-desc">Правая грань 180°</span></div>
+      <div class="notation-item"><span class="notation-symbol">L</span><span class="notation-desc">Левая грань по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">L'</span><span class="notation-desc">Левая грань против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">L2</span><span class="notation-desc">Левая грань 180°</span></div>
+      <div class="notation-item"><span class="notation-symbol">U</span><span class="notation-desc">Верхняя грань по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">U'</span><span class="notation-desc">Верхняя грань против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">U2</span><span class="notation-desc">Верхняя грань 180°</span></div>
+      <div class="notation-item"><span class="notation-symbol">D</span><span class="notation-desc">Нижняя грань по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">D'</span><span class="notation-desc">Нижняя грань против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">D2</span><span class="notation-desc">Нижняя грань 180°</span></div>
+      <div class="notation-item"><span class="notation-symbol">F</span><span class="notation-desc">Передняя грань по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">F'</span><span class="notation-desc">Передняя грань против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">F2</span><span class="notation-desc">Передняя грань 180°</span></div>
+      <div class="notation-item"><span class="notation-symbol">B</span><span class="notation-desc">Задняя грань по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">B'</span><span class="notation-desc">Задняя грань против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">B2</span><span class="notation-desc">Задняя грань 180°</span></div>
+    </div>
+
+    <h3 class="category-header">Вращения двух слоёв</h3>
+    <div class="notation-grid">
+      <div class="notation-item"><span class="notation-symbol">r</span><span class="notation-desc">Правые 2 слоя по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">r'</span><span class="notation-desc">Правые 2 слоя против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">l</span><span class="notation-desc">Левые 2 слоя по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">l'</span><span class="notation-desc">Левые 2 слоя против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">u</span><span class="notation-desc">Верхние 2 слоя по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">u'</span><span class="notation-desc">Верхние 2 слоя против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">d</span><span class="notation-desc">Нижние 2 слоя по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">d'</span><span class="notation-desc">Нижние 2 слоя против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">f</span><span class="notation-desc">Передние 2 слоя по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">f'</span><span class="notation-desc">Передние 2 слоя против часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">b</span><span class="notation-desc">Задние 2 слоя по часовой</span></div>
+      <div class="notation-item"><span class="notation-symbol">b'</span><span class="notation-desc">Задние 2 слоя против часовой</span></div>
+    </div>
+
+    <h3 class="category-header">Вращения среднего слоя</h3>
+    <div class="notation-grid">
+      <div class="notation-item"><span class="notation-symbol">M</span><span class="notation-desc">Средний слой (как L)</span></div>
+      <div class="notation-item"><span class="notation-symbol">M'</span><span class="notation-desc">Средний слой (как L')</span></div>
+      <div class="notation-item"><span class="notation-symbol">E</span><span class="notation-desc">Экваториальный (как D)</span></div>
+      <div class="notation-item"><span class="notation-symbol">E'</span><span class="notation-desc">Экваториальный (как D')</span></div>
+      <div class="notation-item"><span class="notation-symbol">S</span><span class="notation-desc">Стоячий слой (как F)</span></div>
+      <div class="notation-item"><span class="notation-symbol">S'</span><span class="notation-desc">Стоячий слой (как F')</span></div>
+    </div>
+
+    <h3 class="category-header">Вращения всего куба</h3>
+    <div class="notation-grid">
+      <div class="notation-item"><span class="notation-symbol">x</span><span class="notation-desc">Весь куб как R</span></div>
+      <div class="notation-item"><span class="notation-symbol">x'</span><span class="notation-desc">Весь куб как R'</span></div>
+      <div class="notation-item"><span class="notation-symbol">y</span><span class="notation-desc">Весь куб как U</span></div>
+      <div class="notation-item"><span class="notation-symbol">y'</span><span class="notation-desc">Весь куб как U'</span></div>
+      <div class="notation-item"><span class="notation-symbol">z</span><span class="notation-desc">Весь куб как F</span></div>
+      <div class="notation-item"><span class="notation-symbol">z'</span><span class="notation-desc">Весь куб как F'</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== CROSS ==================== -->
+  <div id="cross" class="section">
+    <div class="section-header">
+      <span class="step-badge cross">Этап 1</span>
+      <h2>➕ Cross — Белый Крест</h2>
+      <p>Собираем белый крест на нижней грани. Этот этап решается интуитивно — ищите белые рёбра и ставьте их на место.</p>
+    </div>
+
+    <div class="tip-box">
+      <strong>🎯 Цель:</strong> Собрать 4 белых рёберных элемента на нижней грани (D), совмещая цвета с центрами боковых граней. Крест собирается вниз (белой гранью к себе), а не вверх, чтобы видеть F2L сверху.
+    </div>
+
+    <div class="alg-grid">
+      <div class="alg-card">
+        <div class="alg-card-header">
+          <span class="alg-number cross-num">1</span>
+          <span class="alg-name">Ребро на верхней грани</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Если белое ребро находится на U, просто совместите его с нужным центром и вставьте двойным поворотом грани.</p>
+        <div class="alg-text">F2 / R2 / L2 / B2</div>
+      </div>
+
+      <div class="alg-card">
+        <div class="alg-card-header">
+          <span class="alg-number cross-num">2</span>
+          <span class="alg-name">Ребро в среднем слое</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Вытащите ребро наверх одним ходом боковой грани, затем совместите с центром и вставьте.</p>
+        <div class="alg-text">F U' R / аналогичные</div>
+      </div>
+
+      <div class="alg-card">
+        <div class="alg-card-header">
+          <span class="alg-number cross-num">3</span>
+          <span class="alg-name">Ребро на нижней грани (перевёрнутое)</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Если ребро уже внизу, но ориентировано неправильно — вытащите и переставьте.</p>
+        <div class="alg-text">F' U R' / F R' D' R</div>
+      </div>
+
+      <div class="alg-card">
+        <div class="alg-card-header">
+          <span class="alg-number cross-num">4</span>
+          <span class="alg-name">Оптимизация</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Планируйте весь крест при инспекции. Вставляйте рёбра через D-повороты, не ломая уже вставленные.</p>
+        <div class="alg-text">Тренируйте инспекцию!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== F2L ==================== -->
+  <div id="f2l" class="section">
+    <div class="section-header">
+      <span class="step-badge f2l">Этап 2</span>
+      <h2>🧱 F2L — Первые Два Слоя</h2>
+      <p>Одновременная вставка угла и ребра в слот. 41 основной случай.</p>
+    </div>
+
+    <input type="text" class="search-box" placeholder="🔍 Поиск алгоритма F2L..." oninput="filterAlgs('f2l', this.value)">
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterF2L('all', this)">Все</button>
+      <button class="filter-btn" onclick="filterF2L('basic', this)">Базовые</button>
+      <button class="filter-btn" onclick="filterF2L('split', this)">Раздельные</button>
+      <button class="filter-btn" onclick="filterF2L('connected', this)">Связанные</button>
+      <button class="filter-btn" onclick="filterF2L('corner-in', this)">Угол в слоте</button>
+    </div>
+
+    <div class="alg-grid" id="f2l-grid"></div>
+  </div>
+
+  <!-- ==================== OLL ==================== -->
+  <div id="oll" class="section">
+    <div class="section-header">
+      <span class="step-badge oll">Этап 3</span>
+      <h2>🟡 OLL — Ориентация Последнего Слоя</h2>
+      <p>57 алгоритмов для ориентации всех элементов верхней грани. Жёлтая клетка = ориентирована правильно.</p>
+    </div>
+
+    <input type="text" class="search-box" placeholder="🔍 Поиск алгоритма OLL..." oninput="filterAlgs('oll', this.value)">
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterOLL('all', this)">Все (57)</button>
+      <button class="filter-btn" onclick="filterOLL('dot', this)">Точка</button>
+      <button class="filter-btn" onclick="filterOLL('line', this)">Линия</button>
+      <button class="filter-btn" onclick="filterOLL('l-shape', this)">L-форма</button>
+      <button class="filter-btn" onclick="filterOLL('cross', this)">Крест</button>
+      <button class="filter-btn" onclick="filterOLL('corners', this)">Все рёбра</button>
+      <button class="filter-btn" onclick="filterOLL('2look', this)">⭐ 2-Look</button>
+    </div>
+
+    <div class="alg-grid" id="oll-grid"></div>
+  </div>
+
+  <!-- ==================== PLL ==================== -->
+  <div id="pll" class="section">
+    <div class="section-header">
+      <span class="step-badge pll">Этап 4</span>
+      <h2>🔄 PLL — Перестановка Последнего Слоя</h2>
+      <p>21 алгоритм для перестановки всех элементов последнего слоя на свои места.</p>
+    </div>
+
+    <input type="text" class="search-box" placeholder="🔍 Поиск алгоритма PLL..." oninput="filterAlgs('pll', this.value)">
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPLL('all', this)">Все (21)</button>
+      <button class="filter-btn" onclick="filterPLL('edges', this)">Рёбра</button>
+      <button class="filter-btn" onclick="filterPLL('corners', this)">Углы</button>
+      <button class="filter-btn" onclick="filterPLL('both', this)">Рёбра + Углы</button>
+      <button class="filter-btn" onclick="filterPLL('2look', this)">⭐ 2-Look</button>
+    </div>
+
+    <div class="alg-grid" id="pll-grid"></div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Метод Фридрих (CFOP) — Справочник алгоритмов для кубика Рубика 3×3</p>
+  <p style="margin-top:6px">Создано с ❤️ для спидкуберов</p>
+</footer>
+
+<script>
+// ===== NAVIGATION =====
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.closest('.nav-btn')?.classList.add('active') ||
+    document.querySelector(`[onclick="showSection('${id}')"]`)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== F2L DATA =====
+const f2lData = [
+  // Basic inserts
+  { n:1, name:"Базовая вставка (право)", alg:"U R U' R'", cat:"basic", prob:"1/54" },
+  { n:2, name:"Базовая вставка (лево)", alg:"U' L' U L", cat:"basic", prob:"1/54" },
+  { n:3, name:"Обратная вставка (право)", alg:"F' U F", cat:"basic", prob:"1/54" },
+  { n:4, name:"Обратная вставка (лево)", alg:"F U' F'", cat:"basic", prob:"1/54" },
+  // Split pair – corner on top
+  { n:5, name:"Разделённая пара #1", alg:"U' R U R' U2 R U' R'", cat:"split", prob:"1/54" },
+  { n:6, name:"Разделённая пара #2", alg:"U L' U' L U2 L' U L", cat:"split", prob:"1/54" },
+  { n:7, name:"Разделённая пара #3", alg:"U' R U2 R' U2 R U' R'", cat:"split", prob:"1/54" },
+  { n:8, name:"Разделённая пара #4", alg:"U L' U2 L U2 L' U L", cat:"split", prob:"1/54" },
+  { n:9, name:"Разделённая пара #5", alg:"U' R U R' U R U R'", cat:"split", prob:"1/54" },
+  { n:10, name:"Разделённая пара #6", alg:"U L' U' L U' L' U' L", cat:"split", prob:"1/54" },
+  { n:11, name:"Пара над слотом (право)", alg:"U R U2 R' U R U' R'", cat:"split", prob:"1/54" },
+  { n:12, name:"Пара над слотом (лево)", alg:"U' L' U2 L U' L' U L", cat:"split", prob:"1/54" },
+  // Connected pair
+  { n:13, name:"Связанная пара #1", alg:"R U' R'", cat:"connected", prob:"1/54" },
+  { n:14, name:"Связанная пара #2", alg:"L' U L", cat:"connected", prob:"1/54" },
+  { n:15, name:"Связанная пара #3", alg:"U2 R U R' U R U' R'", cat:"connected", prob:"1/54" },
+  { n:16, name:"Связанная пара #4", alg:"U2 L' U' L U' L' U L", cat:"connected", prob:"1/54" },
+  { n:17, name:"Связанная пара #5", alg:"R U R'", cat:"connected", prob:"1/54" },
+  { n:18, name:"Связанная пара #6", alg:"L' U' L", cat:"connected", prob:"1/54" },
+  { n:19, name:"Связанная пара #7", alg:"U R U' R' U2 R U' R'", cat:"connected", prob:"1/54" },
+  { n:20, name:"Связанная пара #8", alg:"U' L' U L U2 L' U L", cat:"connected", prob:"1/54" },
+  { n:21, name:"Связанная пара #9", alg:"R U2 R' U' R U R'", cat:"connected", prob:"1/54" },
+  { n:22, name:"Связанная пара #10", alg:"L' U2 L U L' U' L", cat:"connected", prob:"1/54" },
+  { n:23, name:"Связанная пара #11", alg:"U R U2 R2 F R F'", cat:"connected", prob:"1/54" },
+  { n:24, name:"Связанная пара #12", alg:"U' L' U2 L2 F' L' F", cat:"connected", prob:"1/54" },
+  // Corner in slot
+  { n:25, name:"Угол в слоте #1", alg:"R U' R' U R U' R'", cat:"corner-in", prob:"1/54" },
+  { n:26, name:"Угол в слоте #2", alg:"L' U L U' L' U L", cat:"corner-in", prob:"1/54" },
+  { n:27, name:"Угол в слоте #3", alg:"R U R' U' R U R' U' R U R'", cat:"corner-in", prob:"1/54" },
+  { n:28, name:"Угол в слоте #4", alg:"L' U' L U L' U' L U L' U' L", cat:"corner-in", prob:"1/54" },
+  { n:29, name:"Угол в слоте #5", alg:"R U2 R' U R U' R'", cat:"corner-in", prob:"1/54" },
+  { n:30, name:"Угол в слоте #6", alg:"L' U2 L U' L' U L", cat:"corner-in", prob:"1/54" },
+  { n:31, name:"Угол в слоте #7", alg:"R U' R' U' R U R' U2 R U' R'", cat:"corner-in", prob:"1/54" },
+  { n:32, name:"Угол в слоте #8", alg:"L' U L U L' U' L U2 L' U L", cat:"corner-in", prob:"1/54" },
+  { n:33, name:"Угол в слоте + ребро на U #1", alg:"U' R U' R' U R U R'", cat:"corner-in", prob:"1/54" },
+  { n:34, name:"Угол в слоте + ребро на U #2", alg:"U L' U L U' L' U' L", cat:"corner-in", prob:"1/54" },
+  { n:35, name:"Угол в слоте + ребро на U #3", alg:"U' R U R' U R U R'", cat:"corner-in", prob:"1/54" },
+  { n:36, name:"Угол в слоте + ребро на U #4", alg:"U L' U' L U' L' U' L", cat:"corner-in", prob:"1/54" },
+  { n:37, name:"Оба в слоте (правильно)", alg:"R U' R' U R U2 R' U R U' R'", cat:"corner-in", prob:"1/54" },
+  { n:38, name:"Оба в слоте (перевёрнуто)", alg:"R U R' U' R U' R' U2 F' U' F", cat:"corner-in", prob:"1/54" },
+  { n:39, name:"Оба в слоте #3", alg:"R U' R' U' R U R' U' R U2 R'", cat:"corner-in", prob:"1/54" },
+  { n:40, name:"Оба в слоте #4", alg:"R U' R' U R U2 R' U' R U R'", cat:"corner-in", prob:"1/54" },
+  { n:41, name:"Оба в слоте #5", alg:"R2 U2 F R2 F' U2 R' U R'", cat:"corner-in", prob:"1/54" },
+];
+
+// ===== OLL DATA =====
+const ollData = [
+  // Dot cases (no edges oriented)
+  { n:1, name:"Dot 1", alg:"R U2 R2 F R F' U2 R' F R F'", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:2, name:"Dot 2", alg:"F R U R' U' F' f R U R' U' f'", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:3, name:"Dot 3", alg:"f R U R' U' f' U' F R U R' U' F'", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:4, name:"Dot 4", alg:"f R U R' U' f' U F R U R' U' F'", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+
+  // L-shape cases
+  { n:5, name:"Square Shape", alg:"r' U2 R U R' U r", cat:"l-shape", twoLook:false,
+    face:["g","g","g","y","y","g","y","g","g"] },
+  { n:6, name:"Square Shape 2", alg:"r U2 R' U' R U' r'", cat:"l-shape", twoLook:false,
+    face:["g","g","g","g","y","y","g","g","y"] },
+  { n:7, name:"Lightning 1", alg:"r U R' U R U2 r'", cat:"l-shape", twoLook:true,
+    face:["g","g","g","g","y","y","y","y","g"] },
+  { n:8, name:"Lightning 2", alg:"r' U' R U' R' U2 r", cat:"l-shape", twoLook:false,
+    face:["g","y","y","g","y","g","g","g","g"] },
+  { n:9, name:"Fish 1", alg:"R U R' U' R' F R2 U R' U' F'", cat:"l-shape", twoLook:false,
+    face:["g","g","y","g","y","y","g","y","g"] },
+  { n:10, name:"Fish 2", alg:"R U R' U R' F R F' R U2 R'", cat:"l-shape", twoLook:false,
+    face:["g","y","g","y","y","g","y","g","g"] },
+  { n:11, name:"Lightning 3", alg:"r' R2 U R' U R U2 R' U M'", cat:"l-shape", twoLook:true,
+    face:["g","y","g","g","y","y","g","g","y"] },
+  { n:12, name:"Lightning 4", alg:"F R U R' U' F' U F R U R' U' F'", cat:"l-shape", twoLook:false,
+    face:["y","g","g","y","y","g","g","y","g"] },
+
+  // Line cases
+  { n:13, name:"Knight 1", alg:"F U R U2 R' U' R U R' F'", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:14, name:"Knight 2", alg:"R' F R U R' F' R F U' F'", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:15, name:"Knight 3", alg:"r' U' r R' U' R U r' U r", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:16, name:"Knight 4", alg:"r U r' R U R' U' r U' r'", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+
+  // Cross cases (all edges oriented)
+  { n:17, name:"Dot в кресте", alg:"R U R' U R' F R F' U2 R' F R F'", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:18, name:"Dot в кресте 2", alg:"r U R' U R U2 r2 U' R U' R' U2 r", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:19, name:"Dot в кресте 3", alg:"r' R U R U R' U' M' R' F R F'", cat:"dot", twoLook:false,
+    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:20, name:"X", alg:"r U R' U' M2 U R U' R' U' M'", cat:"dot", twoLook:false,
+    face:["y","g","y","g","y","g","y","g","y"] },
+
+  // Cross formed - orient corners
+  { n:21, name:"OCLL 1 (H)", alg:"R U2 R' U' R U R' U' R U' R'", cat:"cross", twoLook:true,
+    face:["g","y","g","y","y","y","g","y","g"] },
+  { n:22, name:"OCLL 2 (Pi)", alg:"R U2 R2 U' R2 U' R2 U2 R", cat:"cross", twoLook:true,
+    face:["g","y","g","y","y","y","g","y","g"] },
+  { n:23, name:"OCLL 3 (Headlights)", alg:"R2 D' R U2 R' D R U2 R", cat:"cross", twoLook:true,
+    face:["y","y","y","y","y","y","g","y","g"] },
+  { n:24, name:"OCLL 4 (Chameleon)", alg:"r U R' U' r' F R F'", cat:"cross", twoLook:true,
+    face:["y","y","g","y","y","y","g","y","y"] },
+  { n:25, name:"OCLL 5 (Bowtie)", alg:"F' r U R' U' r' F R", cat:"cross", twoLook:true,
+    face:["y","y","g","y","y","y","g","y","g"] },
+  { n:26, name:"OCLL 6 (Sune)", alg:"R U R' U R U2 R'", cat:"cross", twoLook:true,
+    face:["g","y","y","y","y","y","g","y","g"] },
+  { n:27, name:"OCLL 7 (Anti-Sune)", alg:"R U2 R' U' R U' R'", cat:"cross", twoLook:true,
+    face:["g","y","g","y","y","y","g","y","y"] },
+
+  // All corners oriented (edges only)
+  { n:28, name:"Corners oriented 1", alg:"r U R' U' r' R U R U' R'", cat:"corners", twoLook:true,
+    face:["y","g","y","y","y","g","y","y","y"] },
+
+  // T-shapes
+  { n:29, name:"T-Shape 1 (Аэроплан)", alg:"R U R' U' R' F R F'", cat:"l-shape", twoLook:false,
+    face:["g","g","g","y","y","y","g","y","g"] },
+  { n:30, name:"T-Shape 2", alg:"F R' F R2 U' R' U' R U R' F2", cat:"l-shape", twoLook:false,
+    face:["g","y","g","y","y","y","g","g","g"] },
+
+  // C-shapes
+  { n:31, name:"C-Shape 1", alg:"R' U' F U R U' R' F' R", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:32, name:"C-Shape 2", alg:"R U B' U' R' U R B R'", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+
+  // W-shapes
+  { n:33, name:"W-Shape 1", alg:"R U R' U R U' R' U' R' F R F'", cat:"l-shape", twoLook:false,
+    face:["g","g","y","y","y","g","g","y","g"] },
+  { n:34, name:"W-Shape 2", alg:"R' U' R U' R' U R U F R' F' R", cat:"l-shape", twoLook:false,
+    face:["g","g","y","g","y","y","g","y","g"] },
+
+  // P-shapes
+  { n:35, name:"P-Shape 1", alg:"R U2 R2 F R F' R U2 R'", cat:"l-shape", twoLook:false,
+    face:["g","g","g","y","y","y","g","y","y"] },
+  { n:36, name:"P-Shape 2", alg:"R' U' R U' R' U R U l U' R' U x", cat:"l-shape", twoLook:false,
+    face:["g","g","g","y","y","y","y","y","g"] },
+  { n:37, name:"Fish Shape 3", alg:"F R' F' R U R U' R'", cat:"l-shape", twoLook:false,
+    face:["y","y","g","g","y","y","g","g","y"] },
+  { n:38, name:"Fish Shape 4", alg:"R U R' U R U' R' U' R' F R F'", cat:"l-shape", twoLook:false,
+    face:["g","g","y","y","y","g","y","y","g"] },
+
+  // Awkward shapes
+  { n:39, name:"Big L 1", alg:"L F' L' U' L U F U' L'", cat:"l-shape", twoLook:false,
+    face:["g","y","y","g","y","y","g","g","g"] },
+  { n:40, name:"Big L 2", alg:"R' F R U R' U' F' U R", cat:"l-shape", twoLook:false,
+    face:["g","g","g","y","y","g","y","y","g"] },
+
+  // I-shapes
+  { n:41, name:"Awkward 1", alg:"R U R' U R U2 R' F R U R' U' F'", cat:"l-shape", twoLook:false,
+    face:["g","g","y","y","y","g","g","y","g"] },
+  { n:42, name:"Awkward 2", alg:"R' U' R U' R' U2 R F R U R' U' F'", cat:"l-shape", twoLook:false,
+    face:["g","y","g","g","y","y","y","g","g"] },
+
+  // All edges oriented
+  { n:43, name:"P-Shape 3", alg:"f' L' U' L U f", cat:"l-shape", twoLook:true,
+    face:["y","g","g","y","y","y","y","g","g"] },
+  { n:44, name:"P-Shape 4", alg:"f R U R' U' f'", cat:"l-shape", twoLook:true,
+    face:["g","g","y","y","y","y","g","g","y"] },
+
+  // Line + corners
+  { n:45, name:"Straight Line", alg:"F R U R' U' F'", cat:"line", twoLook:true,
+    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:46, name:"Bent Line", alg:"R' U' R' F R F' U R", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+
+  // Cross cases continued
+  { n:47, name:"Anti-Sune variant", alg:"R' U' R' F R F' R' F R F' U R", cat:"corners", twoLook:false,
+    face:["y","y","g","g","y","y","y","y","y"] },
+  { n:48, name:"Bow-Tie", alg:"F R U R' U' R U R' U' F'", cat:"corners", twoLook:false,
+    face:["y","y","y","y","y","g","y","y","g"] },
+  { n:49, name:"Frying Pan 1", alg:"R B' R2 F R2 B R2 F' R", cat:"l-shape", twoLook:false,
+    face:["g","g","y","g","y","y","y","y","g"] },
+  { n:50, name:"Frying Pan 2", alg:"R' F R2 B' R2 F' R2 B R'", cat:"l-shape", twoLook:false,
+    face:["g","y","g","y","y","g","g","y","y"] },
+
+  // Additional corner+edge combos
+  { n:51, name:"Antenna 1", alg:"f R U R' U' R U R' U' f'", cat:"line", twoLook:false,
+    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:52, name:"Antenna 2", alg:"R' U' R U' R' U F' U F R", cat:"l-shape", twoLook:false,
+    face:["y","g","g","g","y","y","g","g","y"] },
+  { n:53, name:"Crown 1", alg:"r' U' r U' R' U R U' R' U R r' U r", cat:"l-shape", twoLook:false,
+    face:["g","g","y","y","y","g","y","g","g"] },
+  { n:54, name:"Crown 2", alg:"r U r' U R U' R' U R U' R' r U' r'", cat:"l-shape", twoLook:false,
+    face:["g","g","y","g","y","y","g","g","y"] },
+  { n:55, name:"Highway", alg:"R U2 R2 U' R U' R' U2 F R F'", cat:"corners", twoLook:false,
+    face:["y","y","y","g","y","g","y","y","y"] },
+  { n:56, name:"Streetlights", alg:"r U r' U R U' R' U R U' R' r U' r'", cat:"corners", twoLook:false,
+    face:["y","y","y","g","y","y","y","y","g"] },
+  { n:57, name:"OLL Skip (Solved)", alg:"—", cat:"cross", twoLook:true,
+    face:["y","y","y","y","y","y","y","y","y"] },
+];
+
+// ===== PLL DATA =====
+const pllData = [
+  // Edge-only
+  { n:1, name:"Ua-Perm", alg:"R U' R U R U R U' R' U' R2", cat:"edges", twoLook:true,
+    desc:"Цикл 3 рёбер по часовой", prob:"1/18" },
+  { n:2, name:"Ub-Perm", alg:"R2 U R U R' U' R' U' R' U R'", cat:"edges", twoLook:true,
+    desc:"Цикл 3 рёбер против часовой", prob:"1/18" },
+  { n:3, name:"Z-Perm", alg:"M2 U M2 U M' U2 M2 U2 M' U2", cat:"edges", twoLook:true,
+    desc:"Два диагональных обмена рёбер", prob:"1/36" },
+  { n:4, name:"H-Perm", alg:"M2 U M2 U2 M2 U M2", cat:"edges", twoLook:true,
+    desc:"Два параллельных обмена рёбер", prob:"1/72" },
+
+  // Corner-only
+  { n:5, name:"Aa-Perm", alg:"x R' U R' D2 R U' R' D2 R2 x'", cat:"corners", twoLook:true,
+    desc:"Цикл 3 углов по часовой", prob:"1/18" },
+  { n:6, name:"Ab-Perm", alg:"x R2 D2 R U R' D2 R U' R x'", cat:"corners", twoLook:true,
+    desc:"Цикл 3 углов против часовой", prob:"1/18" },
+  { n:7, name:"E-Perm", alg:"x' R U' R' D R U R' D' R U R' D R U' R' D' x", cat:"corners", twoLook:false,
+    desc:"Два диагональных обмена углов", prob:"1/36" },
+
+  // Both edges and corners
+  { n:8, name:"T-Perm", alg:"R U R' U' R' F R2 U' R' U' R U R' F'", cat:"both", twoLook:false,
+    desc:"Обмен 2 углов + 2 рёбер (смежных)", prob:"1/18" },
+  { n:9, name:"F-Perm", alg:"R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", cat:"both", twoLook:false,
+    desc:"Обмен 2 углов + 2 рёбер (диагональный)", prob:"1/18" },
+  { n:10, name:"Ja-Perm", alg:"x R2 F R F' R U2 r' U r U2 x'", cat:"both", twoLook:false,
+    desc:"Смежный обмен (правый)", prob:"1/18" },
+  { n:11, name:"Jb-Perm", alg:"R U R' F' R U R' U' R' F R2 U' R' U'", cat:"both", twoLook:false,
+    desc:"Смежный обмен (левый)", prob:"1/18" },
+  { n:12, name:"Ra-Perm", alg:"R U' R' U' R U R D R' U' R D' R' U2 R' U'", cat:"both", twoLook:false,
+    desc:"Комбинированная перестановка A", prob:"1/18" },
+  { n:13, name:"Rb-Perm", alg:"R' U2 R U2 R' F R U R' U' R' F' R2 U'", cat:"both", twoLook:false,
+    desc:"Комбинированная перестановка B", prob:"1/18" },
+  { n:14, name:"Y-Perm", alg:"F R U' R' U' R U R' F' R U R' U' R' F R F'", cat:"both", twoLook:false,
+    desc:"Диагональный обмен углов + рёбер", prob:"1/18" },
+  { n:15, name:"V-Perm", alg:"R' U R' U' y R' F' R2 U' R' U R' F R F", cat:"both", twoLook:false,
+    desc:"V-образная перестановка", prob:"1/18" },
+  { n:16, name:"Na-Perm", alg:"R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", cat:"both", twoLook:false,
+    desc:"Обмен диагональных углов + соседних рёбер", prob:"1/72" },
+  { n:17, name:"Nb-Perm", alg:"R' U R U' R' F' U' F R U R' F R' F' R U' R", cat:"both", twoLook:false,
+    desc:"Обмен диагональных углов + соседних рёбер (зеркало)", prob:"1/72" },
+  { n:18, name:"Ga-Perm", alg:"R2 U R' U R' U' R U' R2 U' D R' U R D'", cat:"both", twoLook:false,
+    desc:"G-перестановка A", prob:"1/18" },
+  { n:19, name:"Gb-Perm", alg:"R' U' R U D' R2 U R' U R U' R U' R2 D", cat:"both", twoLook:false,
+    desc:"G-перестановка B", prob:"1/18" },
+  { n:20, name:"Gc-Perm", alg:"R2 U' R U' R U R' U R2 U D' R U' R' D", cat:"both", twoLook:false,
+    desc:"G-перестановка C", prob:"1/18" },
+  { n:21, name:"Gd-Perm", alg:"R U R' U' D R2 U' R U' R' U R' U R2 D'", cat:"both", twoLook:false,
+    desc:"G-перестановка D", prob:"1/18" },
+];
+
+// ===== RENDER FUNCTIONS =====
+
+function renderCubeFace(faceArr) {
+  if (!faceArr) return '';
+  let html = '<div class="cube-diagram"><div class="cube-face">';
+  faceArr.forEach(c => {
+    html += `<div class="cube-cell ${c}"></div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function formatAlg(alg) {
+  if (alg === '—') return '—';
+  return alg.split(' ').map(m => `<span class="move">${m}</span>`).join(' ');
+}
+
+function renderF2L() {
+  const grid = document.getElementById('f2l-grid');
+  grid.innerHTML = f2lData.map(item => `
+    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name}" data-alg="${item.alg}">
+      <div class="alg-card-header">
+        <span class="alg-number f2l-num">${item.n}</span>
+        <span class="alg-name">${item.name}</span>
+      </div>
+      <div class="alg-text">${formatAlg(item.alg)}</div>
+    </div>
+  `).join('');
+}
+
+function renderOLL() {
+  const grid = document.getElementById('oll-grid');
+  grid.innerHTML = ollData.map(item => `
+    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name} OLL ${item.n}" data-alg="${item.alg}" data-2look="${item.twoLook}">
+      <div class="alg-card-header">
+        <span class="alg-number oll-num">${item.n}</span>
+        <span class="alg-name">${item.name}</span>
+        ${item.twoLook ? '<span class="alg-probability" style="background:rgba(241,196,15,0.15);color:var(--oll-color)">2-Look</span>' : ''}
+      </div>
+      ${renderCubeFace(item.face)}
+      <div class="alg-text">${formatAlg(item.alg)}</div>
+    </div>
+  `).join('');
+}
+
+function renderPLL() {
+  const grid = document.getElementById('pll-grid');
+  grid.innerHTML = pllData.map(item => `
+    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name}" data-alg="${item.alg}" data-2look="${item.twoLook}">
+      <div class="alg-card-header">
+        <span class="alg-number pll-num">${item.n}</span>
+        <span class="alg-name">${item.name}</span>
+        <span class="alg-probability">${item.prob}</span>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:10px">${item.desc}</p>
+      ${item.twoLook ? '<span class="alg-probability" style="background:rgba(231,76,60,0.15);color:var(--pll-color);display:inline-block;margin-bottom:10px">2-Look</span>' : ''}
+      <div class="alg-text">${formatAlg(item.alg)}</div>
+    </div>
+  `).join('');
+}
+
+// ===== FILTER FUNCTIONS =====
+
+function filterF2L(cat, btn) {
+  document.querySelectorAll('#f2l .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#f2l-grid .alg-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+function filterOLL(cat, btn) {
+  document.querySelectorAll('#oll .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#oll-grid .alg-card').forEach(card => {
+    if (cat === 'all') { card.style.display = ''; return; }
+    if (cat === '2look') { card.style.display = card.dataset['2look'] === 'true' ? '' : 'none'; return; }
+    card.style.display = card.dataset.cat === cat ? '' : 'none';
+  });
+}
+
+function filterPLL(cat, btn) {
+  document.querySelectorAll('#pll .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#pll-grid .alg-card').forEach(card => {
+    if (cat === 'all') { card.style.display = ''; return; }
+    if (cat === '2look') { card.style.display = card.dataset['2look'] === 'true' ? '' : 'none'; return; }
+    card.style.display = card.dataset.cat === cat ? '' : 'none';
+  });
+}
+
+function filterAlgs(section, query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll(`#${section}-grid .alg-card`).forEach(card => {
+    const name = (card.dataset.name || '').toLowerCase();
+    const alg = (card.dataset.alg || '').toLowerCase();
+    card.style.display = (name.includes(q) || alg.includes(q)) ? '' : 'none';
+  });
+}
+
+// ===== INIT =====
+renderF2L();
+renderOLL();
+renderPLL();
+</script>
+
+</body>
+</html>
