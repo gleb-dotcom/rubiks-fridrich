@@ -18,11 +18,11 @@
       --accent: #6c5ce7;
       --accent2: #a29bfe;
       --yellow: #ffd32a;
-      --white: #ffffff;
+      --white: #f8fafc;
       --red: #e74c3c;
-      --orange: #e67e22;
-      --blue: #2980b9;
-      --green: #27ae60;
+      --orange: #f39c12;
+      --blue: #3498db;
+      --green: #2ecc71;
       --cross-color: #3498db;
       --f2l-color: #2ecc71;
       --oll-color: #f1c40f;
@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* ===== SCROLLBAR ===== */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
@@ -48,7 +47,7 @@
     /* ===== HEADER ===== */
     header {
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      padding: 60px 20px;
+      padding: 50px 20px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -62,7 +61,7 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle at 30% 50%, rgba(108,92,231,0.1) 0%, transparent 50%),
+      background: radial-gradient(circle at 30% 50%, rgba(108,92,231,0.12) 0%, transparent 50%),
                   radial-gradient(circle at 70% 50%, rgba(162,155,254,0.08) 0%, transparent 50%);
       animation: float 20s ease-in-out infinite;
     }
@@ -74,7 +73,7 @@
     }
 
     header h1 {
-      font-size: 3rem;
+      font-size: 2.8rem;
       font-weight: 900;
       background: linear-gradient(135deg, var(--accent2), var(--yellow));
       -webkit-background-clip: text;
@@ -86,7 +85,7 @@
     }
 
     header p {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
       margin-top: 10px;
       position: relative;
@@ -94,16 +93,16 @@
     }
 
     .cube-emoji {
-      font-size: 4rem;
+      font-size: 3.5rem;
       display: block;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       position: relative;
       z-index: 1;
     }
 
     /* ===== NAVIGATION ===== */
     nav {
-      background: var(--bg2);
+      background: rgba(22, 22, 29, 0.92);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -121,7 +120,7 @@
 
     .nav-btn {
       flex: 1;
-      padding: 16px 24px;
+      padding: 14px 20px;
       background: none;
       border: none;
       color: var(--text-muted);
@@ -129,7 +128,7 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.25s;
       border-bottom: 3px solid transparent;
       white-space: nowrap;
       text-align: center;
@@ -143,68 +142,65 @@
     .nav-btn.active {
       color: var(--accent2);
       border-bottom-color: var(--accent);
-      background: rgba(108,92,231,0.05);
+      background: rgba(108,92,231,0.06);
     }
 
     .nav-btn .nav-icon {
       display: block;
-      font-size: 1.3rem;
-      margin-bottom: 4px;
+      font-size: 1.25rem;
+      margin-bottom: 3px;
     }
 
     /* ===== MAIN ===== */
     main {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 30px 20px 60px;
+      padding: 28px 20px 60px;
     }
 
-    .section {
-      display: none;
-    }
-
+    .section { display: none; }
     .section.active {
       display: block;
-      animation: fadeIn 0.4s ease;
+      animation: fadeIn 0.35s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ===== SECTION HEADER ===== */
     .section-header {
       text-align: center;
-      margin-bottom: 40px;
-      padding: 30px;
+      margin-bottom: 28px;
+      padding: 26px;
       background: var(--card);
       border-radius: 16px;
       border: 1px solid var(--border);
     }
 
     .section-header h2 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      max-width: 700px;
+      max-width: 720px;
       margin: 0 auto;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .step-badge {
       display: inline-block;
       padding: 4px 14px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .step-badge.cross { background: rgba(52,152,219,0.2); color: var(--cross-color); }
@@ -212,20 +208,45 @@
     .step-badge.oll { background: rgba(241,196,15,0.2); color: var(--oll-color); }
     .step-badge.pll { background: rgba(231,76,60,0.2); color: var(--pll-color); }
 
+    /* ===== LEGEND BAR ===== */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
     /* ===== ALGORITHM GRID ===== */
     .alg-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 16px;
     }
 
     .alg-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      transition: all 0.3s;
-      cursor: default;
+      border-radius: 14px;
+      padding: 18px;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
     }
 
     .alg-card:hover {
@@ -238,13 +259,13 @@
     .alg-card-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .alg-number {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -261,69 +282,77 @@
 
     .alg-name {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
+      line-height: 1.3;
     }
 
     .alg-probability {
       margin-left: auto;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      background: rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.06);
       padding: 2px 8px;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     /* ===== CUBE DIAGRAM ===== */
     .cube-diagram {
       display: flex;
       justify-content: center;
-      margin: 12px 0;
+      align-items: center;
+      margin: 10px 0 14px;
+      min-height: 128px;
     }
 
-    .cube-face {
-      display: grid;
-      grid-template-columns: repeat(3, 28px);
-      grid-template-rows: repeat(3, 28px);
-      gap: 2px;
+    .cube-diagram svg {
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
     }
-
-    .cube-cell {
-      border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .cube-cell.y { background: var(--yellow); }
-    .cube-cell.g { background: #666; }
-    .cube-cell.w { background: var(--white); }
-    .cube-cell.r { background: var(--red); }
-    .cube-cell.o { background: var(--orange); }
-    .cube-cell.b { background: var(--blue); }
-    .cube-cell.gr { background: var(--green); }
 
     /* ===== ALGORITHM TEXT ===== */
+    .alg-text-wrap {
+      margin-top: auto;
+      position: relative;
+    }
+
     .alg-text {
       font-family: 'Courier New', monospace;
       font-size: 0.9rem;
+      font-weight: 600;
       background: rgba(108,92,231,0.1);
-      border: 1px solid rgba(108,92,231,0.2);
-      padding: 10px 14px;
+      border: 1px solid rgba(108,92,231,0.22);
+      padding: 10px 40px 10px 12px;
       border-radius: 8px;
       color: var(--accent2);
-      word-break: break-all;
-      line-height: 1.8;
-      letter-spacing: 0.5px;
+      word-break: break-word;
+      line-height: 1.65;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .alg-text:hover {
+      background: rgba(108,92,231,0.18);
+      border-color: rgba(162,155,254,0.45);
     }
 
     .alg-text .move {
       display: inline-block;
-      padding: 1px 4px;
-      margin: 1px;
+      padding: 1px 3px;
+      margin: 0 1px;
       border-radius: 3px;
-      transition: background 0.2s;
     }
 
-    .alg-text .move:hover {
-      background: rgba(108,92,231,0.3);
+    .copy-badge {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      opacity: 0.7;
     }
 
     /* ===== FILTER BUTTONS ===== */
@@ -331,15 +360,15 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 24px;
-      padding: 16px;
+      margin-bottom: 22px;
+      padding: 14px;
       background: var(--card);
       border-radius: 12px;
       border: 1px solid var(--border);
     }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 8px 14px;
       background: rgba(255,255,255,0.05);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -373,22 +402,17 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.3s;
-      margin-bottom: 20px;
+      transition: border-color 0.25s;
+      margin-bottom: 16px;
     }
 
-    .search-box:focus {
-      border-color: var(--accent);
-    }
-
-    .search-box::placeholder {
-      color: var(--text-muted);
-    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--text-muted); }
 
     /* ===== INTRO CARDS ===== */
     .intro-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
       margin-bottom: 30px;
     }
@@ -397,9 +421,9 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       text-align: center;
-      transition: all 0.3s;
+      transition: all 0.25s;
       cursor: pointer;
     }
 
@@ -409,44 +433,32 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
 
-    .intro-card .icon {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
-    }
-
-    .intro-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .intro-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .intro-card .icon { font-size: 2.3rem; margin-bottom: 10px; }
+    .intro-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .intro-card p { color: var(--text-muted); font-size: 0.88rem; }
 
     .intro-card .count {
       display: inline-block;
       margin-top: 10px;
       padding: 4px 12px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
     /* ===== NOTATION TABLE ===== */
     .notation-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .notation-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -454,28 +466,21 @@
 
     .notation-symbol {
       font-family: 'Courier New', monospace;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--accent2);
-      min-width: 36px;
+      min-width: 34px;
       text-align: center;
     }
 
-    .notation-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .notation-desc { font-size: 0.84rem; color: var(--text-muted); }
 
     /* ===== STEPS SECTION ===== */
-    .steps-timeline {
-      position: relative;
-      padding-left: 40px;
-    }
-
+    .steps-timeline { position: relative; padding-left: 38px; }
     .steps-timeline::before {
       content: '';
       position: absolute;
-      left: 15px;
+      left: 14px;
       top: 0;
       bottom: 0;
       width: 2px;
@@ -484,18 +489,18 @@
 
     .step-item {
       position: relative;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
     }
 
     .step-item::before {
       content: '';
       position: absolute;
-      left: -33px;
-      top: 28px;
+      left: -31px;
+      top: 26px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -507,16 +512,8 @@
     .step-item.s3::before { background: var(--oll-color); }
     .step-item.s4::before { background: var(--pll-color); }
 
-    .step-item h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .step-item p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
+    .step-item h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .step-item p { color: var(--text-muted); font-size: 0.94rem; }
 
     /* ===== TIP BOX ===== */
     .tip-box {
@@ -524,70 +521,70 @@
       border: 1px solid rgba(108,92,231,0.2);
       border-left: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 16px 20px;
-      margin: 16px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .tip-box strong {
-      color: var(--accent2);
-    }
+    .tip-box strong { color: var(--accent2); }
 
-    /* ===== CATEGORY HEADER ===== */
     .category-header {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin: 30px 0 16px;
+      margin: 28px 0 12px;
       padding-bottom: 8px;
       border-bottom: 2px solid var(--border);
       color: var(--text);
     }
 
-    /* ===== FOOTER ===== */
     footer {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
       color: var(--text-muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border);
     }
 
-    /* ===== STATS ===== */
     .stats-row {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
-      margin: 20px 0;
+      margin: 20px 0 0;
     }
 
     .stat-item {
       text-align: center;
-      padding: 16px 24px;
+      padding: 14px 22px;
       background: var(--card);
       border-radius: 12px;
       border: 1px solid var(--border);
-      min-width: 120px;
+      min-width: 110px;
     }
 
-    .stat-num {
-      font-size: 2rem;
-      font-weight: 900;
-    }
-
+    .stat-num { font-size: 1.9rem; font-weight: 900; }
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    /* ===== RESPONSIVE ===== */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
     @media (max-width: 768px) {
       header h1 { font-size: 2rem; }
       .alg-grid { grid-template-columns: 1fr; }
-      .nav-btn { padding: 12px 14px; font-size: 0.8rem; }
+      .nav-btn { padding: 11px 12px; font-size: 0.8rem; }
       .nav-btn .nav-icon { font-size: 1.1rem; }
       .intro-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -602,8 +599,8 @@
 <header>
   <span class="cube-emoji">🟨🟧🟥</span>
   <h1>Метод Фридрих (CFOP)</h1>
-  <p>Полный справочник алгоритмов для кубика Рубика 3×3</p>
-  <div class="stats-row" style="margin-top:25px">
+  <p>Полный визуальный справочник алгоритмов для кубика Рубика 3×3</p>
+  <div class="stats-row">
     <div class="stat-item">
       <div class="stat-num" style="color:var(--cross-color)">4</div>
       <div class="stat-label">Cross</div>
@@ -625,22 +622,22 @@
 
 <nav>
   <div class="nav-inner">
-    <button class="nav-btn active" onclick="showSection('overview')">
+    <button class="nav-btn active" data-section="overview" onclick="showSection('overview')">
       <span class="nav-icon">📖</span>Обзор
     </button>
-    <button class="nav-btn" onclick="showSection('notation')">
+    <button class="nav-btn" data-section="notation" onclick="showSection('notation')">
       <span class="nav-icon">🔤</span>Нотация
     </button>
-    <button class="nav-btn" onclick="showSection('cross')">
+    <button class="nav-btn" data-section="cross" onclick="showSection('cross')">
       <span class="nav-icon">➕</span>Cross
     </button>
-    <button class="nav-btn" onclick="showSection('f2l')">
+    <button class="nav-btn" data-section="f2l" onclick="showSection('f2l')">
       <span class="nav-icon">🧱</span>F2L
     </button>
-    <button class="nav-btn" onclick="showSection('oll')">
+    <button class="nav-btn" data-section="oll" onclick="showSection('oll')">
       <span class="nav-icon">🟡</span>OLL
     </button>
-    <button class="nav-btn" onclick="showSection('pll')">
+    <button class="nav-btn" data-section="pll" onclick="showSection('pll')">
       <span class="nav-icon">🔄</span>PLL
     </button>
   </div>
@@ -653,7 +650,7 @@
     <div class="section-header">
       <span class="step-badge cross">Метод CFOP</span>
       <h2>Метод Джессики Фридрих</h2>
-      <p>Самый популярный скоростной метод сборки кубика Рубика 3×3. Состоит из 4 этапов: Cross → F2L → OLL → PLL. Используется большинством мировых рекордсменов.</p>
+      <p>Самый популярный скоростной метод сборки кубика Рубика 3×3. Состоит из 4 этапов: Cross → F2L → OLL → PLL. На каждой карточке показана точная 2D или 3D диаграмма ситуации.</p>
     </div>
 
     <div class="intro-grid">
@@ -666,19 +663,19 @@
       <div class="intro-card" onclick="showSection('f2l')">
         <div class="icon">🧱</div>
         <h3>F2L (Первые два слоя)</h3>
-        <p>First Two Layers — одновременная вставка угла и ребра в нужный слот</p>
+        <p>First Two Layers — 3D-схемы всех 41 случаев одновременной вставки угла и ребра</p>
         <span class="count" style="background:rgba(46,204,113,0.2);color:var(--f2l-color)">41 случай</span>
       </div>
       <div class="intro-card" onclick="showSection('oll')">
         <div class="icon">🟡</div>
         <h3>OLL (Ориентация)</h3>
-        <p>Orientation of the Last Layer — делаем всю верхнюю грань жёлтой за 1 алгоритм</p>
+        <p>Orientation of the Last Layer — верхняя грань + боковые жёлтые наклейки</p>
         <span class="count" style="background:rgba(241,196,15,0.2);color:var(--oll-color)">57 случаев</span>
       </div>
       <div class="intro-card" onclick="showSection('pll')">
         <div class="icon">🔄</div>
         <h3>PLL (Перестановка)</h3>
-        <p>Permutation of the Last Layer — переставляем элементы последнего слоя на свои места</p>
+        <p>Permutation of the Last Layer — боковые цвета и стрелки перестановок</p>
         <span class="count" style="background:rgba(231,76,60,0.2);color:var(--pll-color)">21 случай</span>
       </div>
     </div>
@@ -686,30 +683,30 @@
     <div class="steps-timeline">
       <div class="step-item s1">
         <h3 style="color:var(--cross-color)">1. Cross — Белый Крест</h3>
-        <p>Собираем 4 белых рёберных элемента на нижней грани (D), совмещая их с центрами боковых граней. Крест собирается интуитивно, без формул. Топовые спидкуберы собирают его за 8 ходов и менее, планируя во время инспекции (15 секунд).</p>
+        <p>Собираем 4 белых рёберных элемента на нижней грани (D), совмещая их с центрами боковых граней. Крест собирается интуитивно, без заучивания длинных формул. Топовые спидкуберы планируют весь крест за 8 ходов и меньше во время 15-секундной инспекции.</p>
         <div class="tip-box">
-          <strong>💡 Совет:</strong> Практикуйтесь собирать крест вслепую после инспекции. Это один из ключевых навыков скоростной сборки.
+          <strong>💡 Совет:</strong> Собирайте крест сразу снизу (белой гранью вниз), чтобы не переворачивать куб перед F2L.
         </div>
       </div>
       <div class="step-item s2">
         <h3 style="color:var(--f2l-color)">2. F2L — Первые два слоя</h3>
-        <p>Вставляем одновременно угловой и рёберный элемент в соответствующий слот. Всего 4 слота. Этот этап можно делать интуитивно, но знание алгоритмов сильно ускоряет сборку. 41 случай, но многие из них — зеркальные пары.</p>
+        <p>Вставляем одновременно белый угол и соответствующее ребро в передний правый слот (FR). На 3D-диаграммах жёлтый центр сверху, зелёная грань спереди, красная справа — целевая пара (бело-зелёно-красный угол и зелёно-красное ребро) выделена яркими цветами.</p>
         <div class="tip-box">
-          <strong>💡 Совет:</strong> Начните с интуитивного F2L, потом постепенно заучивайте алгоритмы для сложных случаев.
+          <strong>💡 Совет:</strong> Нажмите на любую формулу, чтобы скопировать её в буфер обмена.
         </div>
       </div>
       <div class="step-item s3">
         <h3 style="color:var(--oll-color)">3. OLL — Ориентация последнего слоя</h3>
-        <p>Ориентируем (поворачиваем) все элементы последнего слоя так, чтобы верхняя грань стала полностью жёлтой. 57 алгоритмов. Можно начать с упрощённого 2-Look OLL (всего 9 алгоритмов), а потом выучить полный OLL.</p>
+        <p>Делаем всю верхнюю грань жёлтой за один алгоритм (57 случаев). По периметру квадрата 3×3 показаны боковые жёлтые полоски — они позволяют однозначно отличить любую ситуацию, даже если рисунок сверху одинаковый.</p>
         <div class="tip-box">
-          <strong>💡 Совет:</strong> 2-Look OLL: сначала ориентируем рёбра (3 алга), потом углы (7 алгов). Это отличный промежуточный шаг!
+          <strong>💡 Совет:</strong> Для быстрого старта выберите фильтр <strong>⭐ 2-Look</strong> — всего 10 базовых формул (3 для креста + 7 для углов).
         </div>
       </div>
       <div class="step-item s4">
         <h3 style="color:var(--pll-color)">4. PLL — Перестановка последнего слоя</h3>
-        <p>Переставляем все элементы последнего слоя на свои места одним алгоритмом. 21 случай. Можно начать с 2-Look PLL (6 алгоритмов): сначала переставляем углы, потом рёбра.</p>
+        <p>Расставляем все элементы верхнего слоя по своим местам за один алгоритм (21 случай). На схемах показаны цвета боковых наклеек (блоки, «фары») и стрелки перемещения: тёмные стрелки — углы, синие — рёбра.</p>
         <div class="tip-box">
-          <strong>💡 Совет:</strong> Алгоритмы PLL длинные, но их всего 21. Учите по 1-2 в неделю и через пару месяцев выучите все!
+          <strong>💡 Совет:</strong> Учите сначала <strong>⭐ 2-Look PLL</strong> (Ua, Ub, H, Z, Aa, Ab, E), затем постепенно добавляйте T, J, Y и G-пермы.
         </div>
       </div>
     </div>
@@ -787,50 +784,14 @@
     <div class="section-header">
       <span class="step-badge cross">Этап 1</span>
       <h2>➕ Cross — Белый Крест</h2>
-      <p>Собираем белый крест на нижней грани. Этот этап решается интуитивно — ищите белые рёбра и ставьте их на место.</p>
+      <p>Собираем 4 белых ребра на нижней грани (D), совмещая цвета с боковыми центрами.</p>
     </div>
 
     <div class="tip-box">
-      <strong>🎯 Цель:</strong> Собрать 4 белых рёберных элемента на нижней грани (D), совмещая цвета с центрами боковых граней. Крест собирается вниз (белой гранью к себе), а не вверх, чтобы видеть F2L сверху.
+      <strong>🎯 Цель:</strong> Поставить белые рёбра к своим центрам (бело-зелёное к зелёному центру, бело-красное к красному и т.д.). Решается интуитивно за ≤ 8 ходов.
     </div>
 
-    <div class="alg-grid">
-      <div class="alg-card">
-        <div class="alg-card-header">
-          <span class="alg-number cross-num">1</span>
-          <span class="alg-name">Ребро на верхней грани</span>
-        </div>
-        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Если белое ребро находится на U, просто совместите его с нужным центром и вставьте двойным поворотом грани.</p>
-        <div class="alg-text">F2 / R2 / L2 / B2</div>
-      </div>
-
-      <div class="alg-card">
-        <div class="alg-card-header">
-          <span class="alg-number cross-num">2</span>
-          <span class="alg-name">Ребро в среднем слое</span>
-        </div>
-        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Вытащите ребро наверх одним ходом боковой грани, затем совместите с центром и вставьте.</p>
-        <div class="alg-text">F U' R / аналогичные</div>
-      </div>
-
-      <div class="alg-card">
-        <div class="alg-card-header">
-          <span class="alg-number cross-num">3</span>
-          <span class="alg-name">Ребро на нижней грани (перевёрнутое)</span>
-        </div>
-        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Если ребро уже внизу, но ориентировано неправильно — вытащите и переставьте.</p>
-        <div class="alg-text">F' U R' / F R' D' R</div>
-      </div>
-
-      <div class="alg-card">
-        <div class="alg-card-header">
-          <span class="alg-number cross-num">4</span>
-          <span class="alg-name">Оптимизация</span>
-        </div>
-        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px">Планируйте весь крест при инспекции. Вставляйте рёбра через D-повороты, не ломая уже вставленные.</p>
-        <div class="alg-text">Тренируйте инспекцию!</div>
-      </div>
-    </div>
+    <div class="alg-grid" id="cross-grid"></div>
   </div>
 
   <!-- ==================== F2L ==================== -->
@@ -838,17 +799,25 @@
     <div class="section-header">
       <span class="step-badge f2l">Этап 2</span>
       <h2>🧱 F2L — Первые Два Слоя</h2>
-      <p>Одновременная вставка угла и ребра в слот. 41 основной случай.</p>
+      <p>41 ситуация для правого переднего слота (FR). Держите куб зелёной гранью к себе, красной справа, жёлтой сверху.</p>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-dot" style="background:#f8fafc"></span>Белый</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#22c55e"></span>Зелёный (F)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Красный (R)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#444456"></span>Другие элементы</span>
+      </div>
     </div>
 
-    <input type="text" class="search-box" placeholder="🔍 Поиск алгоритма F2L..." oninput="filterAlgs('f2l', this.value)">
+    <input type="text" class="search-box" id="f2l-search" placeholder="🔍 Поиск алгоритма F2L (название или ходы)..." oninput="applyFilters('f2l')">
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterF2L('all', this)">Все</button>
-      <button class="filter-btn" onclick="filterF2L('basic', this)">Базовые</button>
-      <button class="filter-btn" onclick="filterF2L('split', this)">Раздельные</button>
-      <button class="filter-btn" onclick="filterF2L('connected', this)">Связанные</button>
-      <button class="filter-btn" onclick="filterF2L('corner-in', this)">Угол в слоте</button>
+      <button class="filter-btn active" onclick="setCategory('f2l', 'all', this)">Все (41)</button>
+      <button class="filter-btn" onclick="setCategory('f2l', 'basic', this)">Базовые</button>
+      <button class="filter-btn" onclick="setCategory('f2l', 'split', this)">Раздельные</button>
+      <button class="filter-btn" onclick="setCategory('f2l', 'connected', this)">Связанные</button>
+      <button class="filter-btn" onclick="setCategory('f2l', 'corner-in', this)">Угол в слоте</button>
+      <button class="filter-btn" onclick="setCategory('f2l', 'edge-in', this)">Ребро в слоте</button>
+      <button class="filter-btn" onclick="setCategory('f2l', 'both-in', this)">Оба в слоте</button>
     </div>
 
     <div class="alg-grid" id="f2l-grid"></div>
@@ -859,19 +828,23 @@
     <div class="section-header">
       <span class="step-badge oll">Этап 3</span>
       <h2>🟡 OLL — Ориентация Последнего Слоя</h2>
-      <p>57 алгоритмов для ориентации всех элементов верхней грани. Жёлтая клетка = ориентирована правильно.</p>
+      <p>57 алгоритмов. Вид сверху на жёлтую грань: квадраты 3×3 показывают верх, а жёлтые полоски по бокам — куда смотрят жёлтые наклейки на стенках верхнего слоя.</p>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-dot" style="background:#ffd32a"></span>Жёлтая наклейка</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#3a3a4a"></span>Не жёлтая наклейка</span>
+      </div>
     </div>
 
-    <input type="text" class="search-box" placeholder="🔍 Поиск алгоритма OLL..." oninput="filterAlgs('oll', this.value)">
+    <input type="text" class="search-box" id="oll-search" placeholder="🔍 Поиск алгоритма OLL (номер, название или ходы)..." oninput="applyFilters('oll')">
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterOLL('all', this)">Все (57)</button>
-      <button class="filter-btn" onclick="filterOLL('dot', this)">Точка</button>
-      <button class="filter-btn" onclick="filterOLL('line', this)">Линия</button>
-      <button class="filter-btn" onclick="filterOLL('l-shape', this)">L-форма</button>
-      <button class="filter-btn" onclick="filterOLL('cross', this)">Крест</button>
-      <button class="filter-btn" onclick="filterOLL('corners', this)">Все рёбра</button>
-      <button class="filter-btn" onclick="filterOLL('2look', this)">⭐ 2-Look</button>
+      <button class="filter-btn active" onclick="setCategory('oll', 'all', this)">Все (57)</button>
+      <button class="filter-btn" onclick="setCategory('oll', 'dot', this)">Точка</button>
+      <button class="filter-btn" onclick="setCategory('oll', 'line', this)">Линия</button>
+      <button class="filter-btn" onclick="setCategory('oll', 'l-shape', this)">L-форма</button>
+      <button class="filter-btn" onclick="setCategory('oll', 'cross', this)">Крест (OCLL)</button>
+      <button class="filter-btn" onclick="setCategory('oll', 'corners', this)">Все углы</button>
+      <button class="filter-btn" onclick="setCategory('oll', '2look', this)">⭐ 2-Look</button>
     </div>
 
     <div class="alg-grid" id="oll-grid"></div>
@@ -882,17 +855,21 @@
     <div class="section-header">
       <span class="step-badge pll">Этап 4</span>
       <h2>🔄 PLL — Перестановка Последнего Слоя</h2>
-      <p>21 алгоритм для перестановки всех элементов последнего слоя на свои места.</p>
+      <p>21 алгоритм. Цветные полоски вокруг жёлтой грани показывают расположение элементов, а стрелки — куда они перемещаются.</p>
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-dot" style="background:#111827;border:1px solid #fff"></span>Углы</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#1d4ed8"></span>Рёбра</span>
+      </div>
     </div>
 
-    <input type="text" class="search-box" placeholder="🔍 Поиск алгоритма PLL..." oninput="filterAlgs('pll', this.value)">
+    <input type="text" class="search-box" id="pll-search" placeholder="🔍 Поиск алгоритма PLL (например, T-Perm, Gc, Ua)..." oninput="applyFilters('pll')">
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterPLL('all', this)">Все (21)</button>
-      <button class="filter-btn" onclick="filterPLL('edges', this)">Рёбра</button>
-      <button class="filter-btn" onclick="filterPLL('corners', this)">Углы</button>
-      <button class="filter-btn" onclick="filterPLL('both', this)">Рёбра + Углы</button>
-      <button class="filter-btn" onclick="filterPLL('2look', this)">⭐ 2-Look</button>
+      <button class="filter-btn active" onclick="setCategory('pll', 'all', this)">Все (21)</button>
+      <button class="filter-btn" onclick="setCategory('pll', 'edges', this)">Рёбра</button>
+      <button class="filter-btn" onclick="setCategory('pll', 'corners', this)">Углы</button>
+      <button class="filter-btn" onclick="setCategory('pll', 'both', this)">Рёбра + Углы</button>
+      <button class="filter-btn" onclick="setCategory('pll', '2look', this)">⭐ 2-Look</button>
     </div>
 
     <div class="alg-grid" id="pll-grid"></div>
@@ -901,8 +878,8 @@
 </main>
 
 <footer>
-  <p>Метод Фридрих (CFOP) — Справочник алгоритмов для кубика Рубика 3×3</p>
-  <p style="margin-top:6px">Создано с ❤️ для спидкуберов</p>
+  <p>Метод Фридрих (CFOP) — Визуальный справочник алгоритмов для кубика Рубика 3×3</p>
+  <p style="margin-top:6px">Сделано для спидкуберов 🟩🟨🟥</p>
 </footer>
 
 <script>
@@ -910,362 +887,783 @@
 function showSection(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  event.target.closest('.nav-btn')?.classList.add('active') ||
-    document.querySelector(`[onclick="showSection('${id}')"]`)?.classList.add('active');
+  const sec = document.getElementById(id);
+  if (sec) sec.classList.add('active');
+  const btn = document.querySelector(`.nav-btn[data-section="${id}"]`);
+  if (btn) btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ===== F2L DATA =====
+// ===== 3x3x3 RUBIK'S CUBE SIMULATOR =====
+// Faces: U=0..8 ('y'), R=9..17 ('r'), F=18..26 ('gr'), D=27..35 ('w'), L=36..44 ('o'), B=45..53 ('b')
+const CubeSim = (() => {
+  function createSolved() {
+    const colors = ['y', 'r', 'gr', 'w', 'o', 'b'];
+    const s = [];
+    for (let f = 0; f < 6; f++) {
+      for (let i = 0; i < 9; i++) s.push(colors[f]);
+    }
+    return s;
+  }
+
+  function rotFaceCW(s, base) {
+    const c = s.slice(base, base + 9);
+    s[base+0]=c[6]; s[base+1]=c[3]; s[base+2]=c[0];
+    s[base+3]=c[7]; s[base+4]=c[4]; s[base+5]=c[1];
+    s[base+6]=c[8]; s[base+7]=c[5]; s[base+8]=c[2];
+  }
+
+  function cycle4(s, a, b, c, d) {
+    const t = s[d]; s[d] = s[c]; s[c] = s[b]; s[b] = s[a]; s[a] = t;
+  }
+
+  function moveU(s) {
+    rotFaceCW(s, 0);
+    for (let i = 0; i < 3; i++) cycle4(s, 18+i, 36+i, 45+i, 9+i);
+  }
+  function moveD(s) {
+    rotFaceCW(s, 27);
+    for (let i = 0; i < 3; i++) cycle4(s, 24+i, 15+i, 51+i, 42+i);
+  }
+  function moveR(s) {
+    rotFaceCW(s, 9);
+    cycle4(s, 20, 2, 51, 29);
+    cycle4(s, 23, 5, 48, 32);
+    cycle4(s, 26, 8, 45, 35);
+  }
+  function moveL(s) {
+    rotFaceCW(s, 36);
+    cycle4(s, 0, 18, 27, 53);
+    cycle4(s, 3, 21, 30, 50);
+    cycle4(s, 6, 24, 33, 47);
+  }
+  function moveF(s) {
+    rotFaceCW(s, 18);
+    cycle4(s, 6, 9, 29, 44);
+    cycle4(s, 7, 12, 28, 41);
+    cycle4(s, 8, 15, 27, 38);
+  }
+  function moveB(s) {
+    rotFaceCW(s, 45);
+    cycle4(s, 2, 36, 33, 17);
+    cycle4(s, 1, 39, 34, 14);
+    cycle4(s, 0, 42, 35, 11);
+  }
+  function moveM(s) {
+    cycle4(s, 1, 19, 28, 52);
+    cycle4(s, 4, 22, 31, 49);
+    cycle4(s, 7, 25, 34, 46);
+  }
+  function moveE(s) {
+    cycle4(s, 21, 12, 48, 39);
+    cycle4(s, 22, 13, 49, 40);
+    cycle4(s, 23, 14, 50, 41);
+  }
+  function moveS(s) {
+    cycle4(s, 3, 10, 32, 43);
+    cycle4(s, 4, 13, 31, 40);
+    cycle4(s, 5, 16, 30, 37);
+  }
+
+  function applySingle(s, base) {
+    switch (base) {
+      case 'U': moveU(s); break;
+      case 'D': moveD(s); break;
+      case 'R': moveR(s); break;
+      case 'L': moveL(s); break;
+      case 'F': moveF(s); break;
+      case 'B': moveB(s); break;
+      case 'M': moveM(s); break;
+      case 'E': moveE(s); break;
+      case 'S': moveS(s); break;
+      case 'r': moveR(s); moveM(s); moveM(s); moveM(s); break;
+      case 'l': moveL(s); moveM(s); break;
+      case 'u': moveU(s); moveE(s); moveE(s); moveE(s); break;
+      case 'd': moveD(s); moveE(s); break;
+      case 'f': moveF(s); moveS(s); break;
+      case 'b': moveB(s); moveS(s); moveS(s); moveS(s); break;
+      case 'x': moveR(s); moveM(s); moveM(s); moveM(s); moveL(s); moveL(s); moveL(s); break;
+      case 'y': moveU(s); moveE(s); moveE(s); moveE(s); moveD(s); moveD(s); moveD(s); break;
+      case 'z': moveF(s); moveS(s); moveB(s); moveB(s); moveB(s); break;
+    }
+  }
+
+  function parseAlg(alg) {
+    if (!alg || alg === '—') return [];
+    const clean = alg.replace(/[()]/g, '').trim();
+    return clean ? clean.split(/\s+/) : [];
+  }
+
+  function applyAlg(s, alg) {
+    for (const tok of parseAlg(alg)) {
+      let base = tok[0];
+      let mod = tok.slice(1);
+      if (mod.startsWith('w')) { base = base.toLowerCase(); mod = mod.slice(1); }
+      const count = mod === "'" ? 3 : mod === '2' ? 2 : 1;
+      for (let i = 0; i < count; i++) applySingle(s, base);
+    }
+  }
+
+  function invertAlg(alg) {
+    return parseAlg(alg).reverse().map(tok => {
+      if (tok.endsWith("'")) return tok.slice(0, -1);
+      if (tok.endsWith('2')) return tok;
+      return tok + "'";
+    }).join(' ');
+  }
+
+  function normalizeOrientation(s) {
+    const queue = [s.slice()];
+    const seen = new Set([s.join('')]);
+    while (queue.length) {
+      const cur = queue.shift();
+      if (cur[4] === 'y' && cur[22] === 'gr') return cur;
+      for (const r of ['x', 'y', 'z']) {
+        const nxt = cur.slice();
+        applySingle(nxt, r);
+        const k = nxt.join('');
+        if (!seen.has(k)) { seen.add(k); queue.push(nxt); }
+      }
+    }
+    return s;
+  }
+
+  function stateForAlg(alg) {
+    const s = createSolved();
+    applyAlg(s, invertAlg(alg));
+    return normalizeOrientation(s);
+  }
+
+  return { createSolved, applyAlg, invertAlg, stateForAlg };
+})();
+
+// ===== DATA =====
+const crossData = [
+  {
+    n: 1,
+    name: "Ребро на верхней грани",
+    desc: "Совместите боковой цвет (зелёный) с центром и поверните грань на 180°.",
+    alg: "F2",
+    setupAlg: "F2"
+  },
+  {
+    n: 2,
+    name: "Ребро в среднем слое",
+    desc: "Ребро стоит в слое E (FR) белым к себе — опустите его на место одним ходом R' или F.",
+    alg: "F",
+    setupAlg: "F"
+  },
+  {
+    n: 3,
+    name: "Перевёрнутое ребро на D",
+    desc: "Ребро уже внизу, но белой наклейкой к себе — выведите вбок (F'), сместите крест (D), вставьте (R') и верните (D').",
+    alg: "F' D R' D'",
+    setupAlg: "F' D R' D'"
+  },
+  {
+    n: 4,
+    name: "Собранный белый крест",
+    desc: "Цель этапа: 4 белых ребра образуют крест снизу и совпадают со своими боковыми центрами.",
+    alg: "Готово → к F2L",
+    setupAlg: ""
+  }
+];
+
 const f2lData = [
-  // Basic inserts
-  { n:1, name:"Базовая вставка (право)", alg:"U R U' R'", cat:"basic", prob:"1/54" },
-  { n:2, name:"Базовая вставка (лево)", alg:"U' L' U L", cat:"basic", prob:"1/54" },
-  { n:3, name:"Обратная вставка (право)", alg:"F' U F", cat:"basic", prob:"1/54" },
-  { n:4, name:"Обратная вставка (лево)", alg:"F U' F'", cat:"basic", prob:"1/54" },
-  // Split pair – corner on top
-  { n:5, name:"Разделённая пара #1", alg:"U' R U R' U2 R U' R'", cat:"split", prob:"1/54" },
-  { n:6, name:"Разделённая пара #2", alg:"U L' U' L U2 L' U L", cat:"split", prob:"1/54" },
-  { n:7, name:"Разделённая пара #3", alg:"U' R U2 R' U2 R U' R'", cat:"split", prob:"1/54" },
-  { n:8, name:"Разделённая пара #4", alg:"U L' U2 L U2 L' U L", cat:"split", prob:"1/54" },
-  { n:9, name:"Разделённая пара #5", alg:"U' R U R' U R U R'", cat:"split", prob:"1/54" },
-  { n:10, name:"Разделённая пара #6", alg:"U L' U' L U' L' U' L", cat:"split", prob:"1/54" },
-  { n:11, name:"Пара над слотом (право)", alg:"U R U2 R' U R U' R'", cat:"split", prob:"1/54" },
-  { n:12, name:"Пара над слотом (лево)", alg:"U' L' U2 L U' L' U L", cat:"split", prob:"1/54" },
-  // Connected pair
-  { n:13, name:"Связанная пара #1", alg:"R U' R'", cat:"connected", prob:"1/54" },
-  { n:14, name:"Связанная пара #2", alg:"L' U L", cat:"connected", prob:"1/54" },
-  { n:15, name:"Связанная пара #3", alg:"U2 R U R' U R U' R'", cat:"connected", prob:"1/54" },
-  { n:16, name:"Связанная пара #4", alg:"U2 L' U' L U' L' U L", cat:"connected", prob:"1/54" },
-  { n:17, name:"Связанная пара #5", alg:"R U R'", cat:"connected", prob:"1/54" },
-  { n:18, name:"Связанная пара #6", alg:"L' U' L", cat:"connected", prob:"1/54" },
-  { n:19, name:"Связанная пара #7", alg:"U R U' R' U2 R U' R'", cat:"connected", prob:"1/54" },
-  { n:20, name:"Связанная пара #8", alg:"U' L' U L U2 L' U L", cat:"connected", prob:"1/54" },
-  { n:21, name:"Связанная пара #9", alg:"R U2 R' U' R U R'", cat:"connected", prob:"1/54" },
-  { n:22, name:"Связанная пара #10", alg:"L' U2 L U L' U' L", cat:"connected", prob:"1/54" },
-  { n:23, name:"Связанная пара #11", alg:"U R U2 R2 F R F'", cat:"connected", prob:"1/54" },
-  { n:24, name:"Связанная пара #12", alg:"U' L' U2 L2 F' L' F", cat:"connected", prob:"1/54" },
-  // Corner in slot
-  { n:25, name:"Угол в слоте #1", alg:"R U' R' U R U' R'", cat:"corner-in", prob:"1/54" },
-  { n:26, name:"Угол в слоте #2", alg:"L' U L U' L' U L", cat:"corner-in", prob:"1/54" },
-  { n:27, name:"Угол в слоте #3", alg:"R U R' U' R U R' U' R U R'", cat:"corner-in", prob:"1/54" },
-  { n:28, name:"Угол в слоте #4", alg:"L' U' L U L' U' L U L' U' L", cat:"corner-in", prob:"1/54" },
-  { n:29, name:"Угол в слоте #5", alg:"R U2 R' U R U' R'", cat:"corner-in", prob:"1/54" },
-  { n:30, name:"Угол в слоте #6", alg:"L' U2 L U' L' U L", cat:"corner-in", prob:"1/54" },
-  { n:31, name:"Угол в слоте #7", alg:"R U' R' U' R U R' U2 R U' R'", cat:"corner-in", prob:"1/54" },
-  { n:32, name:"Угол в слоте #8", alg:"L' U L U L' U' L U2 L' U L", cat:"corner-in", prob:"1/54" },
-  { n:33, name:"Угол в слоте + ребро на U #1", alg:"U' R U' R' U R U R'", cat:"corner-in", prob:"1/54" },
-  { n:34, name:"Угол в слоте + ребро на U #2", alg:"U L' U L U' L' U' L", cat:"corner-in", prob:"1/54" },
-  { n:35, name:"Угол в слоте + ребро на U #3", alg:"U' R U R' U R U R'", cat:"corner-in", prob:"1/54" },
-  { n:36, name:"Угол в слоте + ребро на U #4", alg:"U L' U' L U' L' U' L", cat:"corner-in", prob:"1/54" },
-  { n:37, name:"Оба в слоте (правильно)", alg:"R U' R' U R U2 R' U R U' R'", cat:"corner-in", prob:"1/54" },
-  { n:38, name:"Оба в слоте (перевёрнуто)", alg:"R U R' U' R U' R' U2 F' U' F", cat:"corner-in", prob:"1/54" },
-  { n:39, name:"Оба в слоте #3", alg:"R U' R' U' R U R' U' R U2 R'", cat:"corner-in", prob:"1/54" },
-  { n:40, name:"Оба в слоте #4", alg:"R U' R' U R U2 R' U' R U R'", cat:"corner-in", prob:"1/54" },
-  { n:41, name:"Оба в слоте #5", alg:"R2 U2 F R2 F' U2 R' U R'", cat:"corner-in", prob:"1/54" },
+  // Basic Inserts (1-4)
+  { n:1, name:"Базовая вставка (R)", alg:"U R U' R'", cat:"basic" },
+  { n:2, name:"Базовая вставка (F')", alg:"U' F' U F", cat:"basic" },
+  { n:3, name:"Готовая пара (F')", alg:"F' U' F", cat:"basic" },
+  { n:4, name:"Готовая пара (R)", alg:"R U R'", cat:"basic" },
+
+  // Split / Side White (5-16)
+  { n:5, name:"Белый сбоку, разные цвета #1", alg:"U' R U R' U2 R U' R'", cat:"split" },
+  { n:6, name:"Белый сбоку, разные цвета #2", alg:"U F' U' F U2 F' U F", cat:"split" },
+  { n:7, name:"Белый сбоку, разные цвета #3", alg:"U' R U2 R' U2 R U' R'", cat:"split" },
+  { n:8, name:"Белый сбоку, разные цвета #4", alg:"U F' U2 F U2 F' U F", cat:"split" },
+  { n:9, name:"Белый сбоку, одинаковые цвета #1", alg:"U' R U' R' U F' U' F", cat:"split" },
+  { n:10, name:"Белый сбоку, одинаковые цвета #2", alg:"U' R U R' U R U R'", cat:"split" },
+  { n:11, name:"Связаны неправильно #1", alg:"U' R U2 R' U F' U' F", cat:"connected" },
+  { n:12, name:"Связаны неправильно #2", alg:"R U' R' U R U' R' U2 R U' R'", cat:"connected" },
+  { n:13, name:"Связаны неправильно #3", alg:"U F' U F U' F' U' F", cat:"connected" },
+  { n:14, name:"Связаны неправильно #4", alg:"U' R U' R' U R U R'", cat:"connected" },
+  { n:15, name:"Связаны неправильно #5", alg:"R' D' R U' R' D R U R U' R'", cat:"connected" },
+  { n:16, name:"Связаны неправильно #6", alg:"R U' R' U2 F' U' F", cat:"connected" },
+
+  // White on Top (17-24)
+  { n:17, name:"Белый сверху #1", alg:"R U2 R' U' R U R'", cat:"split" },
+  { n:18, name:"Белый сверху #2", alg:"F' U2 F U F' U' F", cat:"split" },
+  { n:19, name:"Белый сверху #3", alg:"U R U2 R' U R U' R'", cat:"split" },
+  { n:20, name:"Белый сверху #4", alg:"U' F' U2 F U' F' U F", cat:"split" },
+  { n:21, name:"Белый сверху #5", alg:"U2 R U R' U R U' R'", cat:"split" },
+  { n:22, name:"Белый сверху #6", alg:"U2 F' U' F U' F' U F", cat:"split" },
+  { n:23, name:"Белый сверху (связаны) #1", alg:"U2 R2 U2 R' U' R U' R2", cat:"connected" },
+  { n:24, name:"Белый сверху (связаны) #2", alg:"F U R U' R' F' R U' R'", cat:"connected" },
+
+  // Corner in Slot, Edge in U (25-30)
+  { n:25, name:"Угол в слоте, ребро на U #1", alg:"R' F' R U R U' R' F", cat:"corner-in" },
+  { n:26, name:"Угол в слоте, ребро на U #2", alg:"U R U' R' F R' F' R", cat:"corner-in" },
+  { n:27, name:"Угол в слоте, белый спереди", alg:"R U' R' U R U' R'", cat:"corner-in" },
+  { n:28, name:"Угол в слоте, белый справа #1", alg:"R U R' U' F R' F' R", cat:"corner-in" },
+  { n:29, name:"Угол в слоте, белый справа #2", alg:"R' F R F' R' F R F'", cat:"corner-in" },
+  { n:30, name:"Угол в слоте, белый справа #3", alg:"R U R' U' R U R'", cat:"corner-in" },
+
+  // Corner in U, Edge in Slot (31-36)
+  { n:31, name:"Ребро в слоте (перевёрнуто) #1", alg:"U' R' F R F' R U' R'", cat:"edge-in" },
+  { n:32, name:"Ребро в слоте (правильно) #1", alg:"R U R' U' R U R' U' R U R'", cat:"edge-in" },
+  { n:33, name:"Ребро в слоте (правильно) #2", alg:"U' R U' R' U2 R U' R'", cat:"edge-in" },
+  { n:34, name:"Ребро в слоте (правильно) #3", alg:"U R U R' U2 R U R'", cat:"edge-in" },
+  { n:35, name:"Ребро в слоте (перевёрнуто) #2", alg:"U' R U R' U F' U' F", cat:"edge-in" },
+  { n:36, name:"Ребро в слоте (перевёрнуто) #3", alg:"U F' U' F U' R U R'", cat:"edge-in" },
+
+  // Both in Slot (37-41)
+  { n:37, name:"Оба в слоте (ребро перевёрнуто)", alg:"R U' R' U F' U2 F U2 F' U F", cat:"both-in" },
+  { n:38, name:"Оба в слоте (угол повёрнут) #1", alg:"R U' R' U' R U R' U2 R U' R'", cat:"both-in" },
+  { n:39, name:"Оба в слоте (угол повёрнут) #2", alg:"R U' R' U R U2 R' U R U' R'", cat:"both-in" },
+  { n:40, name:"Оба в слоте (оба перевёрнуты) #1", alg:"F' L' U2 L F R U R'", cat:"both-in" },
+  { n:41, name:"Оба в слоте (оба перевёрнуты) #2", alg:"R U R' U' R U' R' U2 F' U' F", cat:"both-in" },
 ];
 
-// ===== OLL DATA =====
 const ollData = [
-  // Dot cases (no edges oriented)
-  { n:1, name:"Dot 1", alg:"R U2 R2 F R F' U2 R' F R F'", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
-  { n:2, name:"Dot 2", alg:"F R U R' U' F' f R U R' U' f'", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
-  { n:3, name:"Dot 3", alg:"f R U R' U' f' U' F R U R' U' F'", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
-  { n:4, name:"Dot 4", alg:"f R U R' U' f' U F R U R' U' F'", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
+  { n:1, name:"OLL 1 (Runway)", alg:"R U2 R2 F R F' U2 R' F R F'", cat:"dot", twoLook:false },
+  { n:2, name:"OLL 2 (Zamboni)", alg:"F R U R' U' F' f R U R' U' f'", cat:"dot", twoLook:true },
+  { n:3, name:"OLL 3 (Anti-Mouse)", alg:"f R U R' U' f' U' F R U R' U' F'", cat:"dot", twoLook:false },
+  { n:4, name:"OLL 4 (Mouse)", alg:"f R U R' U' f' U F R U R' U' F'", cat:"dot", twoLook:false },
 
-  // L-shape cases
-  { n:5, name:"Square Shape", alg:"r' U2 R U R' U r", cat:"l-shape", twoLook:false,
-    face:["g","g","g","y","y","g","y","g","g"] },
-  { n:6, name:"Square Shape 2", alg:"r U2 R' U' R U' r'", cat:"l-shape", twoLook:false,
-    face:["g","g","g","g","y","y","g","g","y"] },
-  { n:7, name:"Lightning 1", alg:"r U R' U R U2 r'", cat:"l-shape", twoLook:true,
-    face:["g","g","g","g","y","y","y","y","g"] },
-  { n:8, name:"Lightning 2", alg:"r' U' R U' R' U2 r", cat:"l-shape", twoLook:false,
-    face:["g","y","y","g","y","g","g","g","g"] },
-  { n:9, name:"Fish 1", alg:"R U R' U' R' F R2 U R' U' F'", cat:"l-shape", twoLook:false,
-    face:["g","g","y","g","y","y","g","y","g"] },
-  { n:10, name:"Fish 2", alg:"R U R' U R' F R F' R U2 R'", cat:"l-shape", twoLook:false,
-    face:["g","y","g","y","y","g","y","g","g"] },
-  { n:11, name:"Lightning 3", alg:"r' R2 U R' U R U2 R' U M'", cat:"l-shape", twoLook:true,
-    face:["g","y","g","g","y","y","g","g","y"] },
-  { n:12, name:"Lightning 4", alg:"F R U R' U' F' U F R U R' U' F'", cat:"l-shape", twoLook:false,
-    face:["y","g","g","y","y","g","g","y","g"] },
+  { n:5, name:"OLL 5 (Lefty Square)", alg:"r' U2 R U R' U r", cat:"l-shape", twoLook:false },
+  { n:6, name:"OLL 6 (Righty Square)", alg:"r U2 R' U' R U' r'", cat:"l-shape", twoLook:false },
 
-  // Line cases
-  { n:13, name:"Knight 1", alg:"F U R U2 R' U' R U R' F'", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
-  { n:14, name:"Knight 2", alg:"R' F R U R' F' R F U' F'", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
-  { n:15, name:"Knight 3", alg:"r' U' r R' U' R U r' U r", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
-  { n:16, name:"Knight 4", alg:"r U r' R U R' U' r U' r'", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:7, name:"OLL 7 (Wide Sune)", alg:"r U R' U R U2 r'", cat:"l-shape", twoLook:false },
+  { n:8, name:"OLL 8 (Lefty Wide Sune)", alg:"r' U' R U' R' U2 r", cat:"l-shape", twoLook:false },
+  { n:9, name:"OLL 9 (Kite)", alg:"R U R' U' R' F R2 U R' U' F'", cat:"l-shape", twoLook:false },
+  { n:10, name:"OLL 10 (Anti-Kite)", alg:"R U R' U R' F R F' R U2 R'", cat:"l-shape", twoLook:false },
+  { n:11, name:"OLL 11 (Downstairs)", alg:"r' R2 U R' U R U2 R' U M'", cat:"l-shape", twoLook:false },
+  { n:12, name:"OLL 12 (Upstairs)", alg:"M' R' U' R U' R' U2 R U' R r'", cat:"l-shape", twoLook:false },
 
-  // Cross cases (all edges oriented)
-  { n:17, name:"Dot в кресте", alg:"R U R' U R' F R F' U2 R' F R F'", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
-  { n:18, name:"Dot в кресте 2", alg:"r U R' U R U2 r2 U' R U' R' U2 r", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
-  { n:19, name:"Dot в кресте 3", alg:"r' R U R U R' U' M' R' F R F'", cat:"dot", twoLook:false,
-    face:["g","g","g","g","y","g","g","g","g"] },
-  { n:20, name:"X", alg:"r U R' U' M2 U R U' R' U' M'", cat:"dot", twoLook:false,
-    face:["y","g","y","g","y","g","y","g","y"] },
+  { n:13, name:"OLL 13 (Gun)", alg:"F U R U' R2 F' R U R U' R'", cat:"line", twoLook:false },
+  { n:14, name:"OLL 14 (Anti-Gun)", alg:"R' F R U R' F' R F U' F'", cat:"line", twoLook:false },
+  { n:15, name:"OLL 15 (Squeegee)", alg:"r' U' r R' U' R U r' U r", cat:"line", twoLook:false },
+  { n:16, name:"OLL 16 (Anti-Squeegee)", alg:"r U r' R U R' U' r U' r'", cat:"line", twoLook:false },
 
-  // Cross formed - orient corners
-  { n:21, name:"OCLL 1 (H)", alg:"R U2 R' U' R U R' U' R U' R'", cat:"cross", twoLook:true,
-    face:["g","y","g","y","y","y","g","y","g"] },
-  { n:22, name:"OCLL 2 (Pi)", alg:"R U2 R2 U' R2 U' R2 U2 R", cat:"cross", twoLook:true,
-    face:["g","y","g","y","y","y","g","y","g"] },
-  { n:23, name:"OCLL 3 (Headlights)", alg:"R2 D' R U2 R' D R U2 R", cat:"cross", twoLook:true,
-    face:["y","y","y","y","y","y","g","y","g"] },
-  { n:24, name:"OCLL 4 (Chameleon)", alg:"r U R' U' r' F R F'", cat:"cross", twoLook:true,
-    face:["y","y","g","y","y","y","g","y","y"] },
-  { n:25, name:"OCLL 5 (Bowtie)", alg:"F' r U R' U' r' F R", cat:"cross", twoLook:true,
-    face:["y","y","g","y","y","y","g","y","g"] },
-  { n:26, name:"OCLL 6 (Sune)", alg:"R U R' U R U2 R'", cat:"cross", twoLook:true,
-    face:["g","y","y","y","y","y","g","y","g"] },
-  { n:27, name:"OCLL 7 (Anti-Sune)", alg:"R U2 R' U' R U' R'", cat:"cross", twoLook:true,
-    face:["g","y","g","y","y","y","g","y","y"] },
+  { n:17, name:"OLL 17 (Slash)", alg:"R U R' U R' F R F' U2 R' F R F'", cat:"dot", twoLook:false },
+  { n:18, name:"OLL 18 (Crown)", alg:"r U R' U R U2 r2 U' R U' R' U2 r", cat:"dot", twoLook:false },
+  { n:19, name:"OLL 19 (Bunny)", alg:"r' R U R U R' U' M' R' F R F'", cat:"dot", twoLook:false },
+  { n:20, name:"OLL 20 (X / Checkers)", alg:"r U R' U' M2 U R U' R' U' M'", cat:"dot", twoLook:false },
 
-  // All corners oriented (edges only)
-  { n:28, name:"Corners oriented 1", alg:"r U R' U' r' R U R U' R'", cat:"corners", twoLook:true,
-    face:["y","g","y","y","y","g","y","y","y"] },
+  { n:21, name:"OLL 21 (H)", alg:"R U2 R' U' R U R' U' R U' R'", cat:"cross", twoLook:true },
+  { n:22, name:"OLL 22 (Pi)", alg:"R U2 R2 U' R2 U' R2 U2 R", cat:"cross", twoLook:true },
+  { n:23, name:"OLL 23 (Headlights / U)", alg:"R2 D' R U2 R' D R U2 R", cat:"cross", twoLook:true },
+  { n:24, name:"OLL 24 (Chameleon / T)", alg:"r U R' U' r' F R F'", cat:"cross", twoLook:true },
+  { n:25, name:"OLL 25 (Bowtie / L)", alg:"F' r U R' U' r' F R", cat:"cross", twoLook:true },
+  { n:26, name:"OLL 26 (Anti-Sune)", alg:"R U2 R' U' R U' R'", cat:"cross", twoLook:true },
+  { n:27, name:"OLL 27 (Sune)", alg:"R U R' U R U2 R'", cat:"cross", twoLook:true },
 
-  // T-shapes
-  { n:29, name:"T-Shape 1 (Аэроплан)", alg:"R U R' U' R' F R F'", cat:"l-shape", twoLook:false,
-    face:["g","g","g","y","y","y","g","y","g"] },
-  { n:30, name:"T-Shape 2", alg:"F R' F R2 U' R' U' R U R' F2", cat:"l-shape", twoLook:false,
-    face:["g","y","g","y","y","y","g","g","g"] },
+  { n:28, name:"OLL 28 (Stealth)", alg:"r U R' U' M U R U' R'", cat:"corners", twoLook:false },
 
-  // C-shapes
-  { n:31, name:"C-Shape 1", alg:"R' U' F U R U' R' F' R", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
-  { n:32, name:"C-Shape 2", alg:"R U B' U' R' U R B R'", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:29, name:"OLL 29 (Spotted Chameleon)", alg:"R U R' U' R U' R' F' U' F R U R'", cat:"l-shape", twoLook:false },
+  { n:30, name:"OLL 30 (Anti-Spotted)", alg:"F R' F R2 U' R' U' R U R' F2", cat:"l-shape", twoLook:false },
 
-  // W-shapes
-  { n:33, name:"W-Shape 1", alg:"R U R' U R U' R' U' R' F R F'", cat:"l-shape", twoLook:false,
-    face:["g","g","y","y","y","g","g","y","g"] },
-  { n:34, name:"W-Shape 2", alg:"R' U' R U' R' U R U F R' F' R", cat:"l-shape", twoLook:false,
-    face:["g","g","y","g","y","y","g","y","g"] },
+  { n:31, name:"OLL 31 (Couch)", alg:"R' U' F U R U' R' F' R", cat:"l-shape", twoLook:false },
+  { n:32, name:"OLL 32 (Anti-Couch)", alg:"S R U R' U' R' F R f'", cat:"l-shape", twoLook:false },
 
-  // P-shapes
-  { n:35, name:"P-Shape 1", alg:"R U2 R2 F R F' R U2 R'", cat:"l-shape", twoLook:false,
-    face:["g","g","g","y","y","y","g","y","y"] },
-  { n:36, name:"P-Shape 2", alg:"R' U' R U' R' U R U l U' R' U x", cat:"l-shape", twoLook:false,
-    face:["g","g","g","y","y","y","y","y","g"] },
-  { n:37, name:"Fish Shape 3", alg:"F R' F' R U R U' R'", cat:"l-shape", twoLook:false,
-    face:["y","y","g","g","y","y","g","g","y"] },
-  { n:38, name:"Fish Shape 4", alg:"R U R' U R U' R' U' R' F R F'", cat:"l-shape", twoLook:false,
-    face:["g","g","y","y","y","g","y","y","g"] },
+  { n:33, name:"OLL 33 (Key / T)", alg:"R U R' U' R' F R F'", cat:"line", twoLook:false },
+  { n:34, name:"OLL 34 (City)", alg:"R U R2 U' R' F R U R U' F'", cat:"line", twoLook:false },
 
-  // Awkward shapes
-  { n:39, name:"Big L 1", alg:"L F' L' U' L U F U' L'", cat:"l-shape", twoLook:false,
-    face:["g","y","y","g","y","y","g","g","g"] },
-  { n:40, name:"Big L 2", alg:"R' F R U R' U' F' U R", cat:"l-shape", twoLook:false,
-    face:["g","g","g","y","y","g","y","y","g"] },
+  { n:35, name:"OLL 35 (Fish Salad)", alg:"R U2 R2 F R F' R U2 R'", cat:"l-shape", twoLook:false },
+  { n:36, name:"OLL 36 (Sea Mew / W)", alg:"L' U' L U' L' U L U L F' L' F", cat:"l-shape", twoLook:false },
+  { n:37, name:"OLL 37 (Mounted Fish)", alg:"F R' F' R U R U' R'", cat:"l-shape", twoLook:false },
+  { n:38, name:"OLL 38 (Mario / W)", alg:"R U R' U R U' R' U' R' F R F'", cat:"l-shape", twoLook:false },
 
-  // I-shapes
-  { n:41, name:"Awkward 1", alg:"R U R' U R U2 R' F R U R' U' F'", cat:"l-shape", twoLook:false,
-    face:["g","g","y","y","y","g","g","y","g"] },
-  { n:42, name:"Awkward 2", alg:"R' U' R U' R' U2 R F R U R' U' F'", cat:"l-shape", twoLook:false,
-    face:["g","y","g","g","y","y","y","g","g"] },
+  { n:39, name:"OLL 39 (Fung)", alg:"L F' L' U' L U F U' L'", cat:"line", twoLook:false },
+  { n:40, name:"OLL 40 (Anti-Fung)", alg:"R' F R U R' U' F' U R", cat:"line", twoLook:false },
 
-  // All edges oriented
-  { n:43, name:"P-Shape 3", alg:"f' L' U' L U f", cat:"l-shape", twoLook:true,
-    face:["y","g","g","y","y","y","y","g","g"] },
-  { n:44, name:"P-Shape 4", alg:"f R U R' U' f'", cat:"l-shape", twoLook:true,
-    face:["g","g","y","y","y","y","g","g","y"] },
+  { n:41, name:"OLL 41 (Dalmatian)", alg:"R U R' U R U2 R' F R U R' U' F'", cat:"l-shape", twoLook:false },
+  { n:42, name:"OLL 42 (Anti-Dalmatian)", alg:"R' U' R U' R' U2 R F R U R' U' F'", cat:"l-shape", twoLook:false },
 
-  // Line + corners
-  { n:45, name:"Straight Line", alg:"F R U R' U' F'", cat:"line", twoLook:true,
-    face:["g","g","g","y","y","y","g","g","g"] },
-  { n:46, name:"Bent Line", alg:"R' U' R' F R F' U R", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
+  { n:43, name:"OLL 43 (Anti-P)", alg:"f' L' U' L U f", cat:"l-shape", twoLook:false },
+  { n:44, name:"OLL 44 (P / Bruno)", alg:"f R U R' U' f'", cat:"l-shape", twoLook:true },
 
-  // Cross cases continued
-  { n:47, name:"Anti-Sune variant", alg:"R' U' R' F R F' R' F R F' U R", cat:"corners", twoLook:false,
-    face:["y","y","g","g","y","y","y","y","y"] },
-  { n:48, name:"Bow-Tie", alg:"F R U R' U' R U R' U' F'", cat:"corners", twoLook:false,
-    face:["y","y","y","y","y","g","y","y","g"] },
-  { n:49, name:"Frying Pan 1", alg:"R B' R2 F R2 B R2 F' R", cat:"l-shape", twoLook:false,
-    face:["g","g","y","g","y","y","y","y","g"] },
-  { n:50, name:"Frying Pan 2", alg:"R' F R2 B' R2 F' R2 B R'", cat:"l-shape", twoLook:false,
-    face:["g","y","g","y","y","g","g","y","y"] },
+  { n:45, name:"OLL 45 (Suit up / T)", alg:"F R U R' U' F'", cat:"line", twoLook:true },
+  { n:46, name:"OLL 46 (Seein' Headlights)", alg:"R' U' R' F R F' U R", cat:"line", twoLook:false },
 
-  // Additional corner+edge combos
-  { n:51, name:"Antenna 1", alg:"f R U R' U' R U R' U' f'", cat:"line", twoLook:false,
-    face:["g","g","g","y","y","y","g","g","g"] },
-  { n:52, name:"Antenna 2", alg:"R' U' R U' R' U F' U F R", cat:"l-shape", twoLook:false,
-    face:["y","g","g","g","y","y","g","g","y"] },
-  { n:53, name:"Crown 1", alg:"r' U' r U' R' U R U' R' U R r' U r", cat:"l-shape", twoLook:false,
-    face:["g","g","y","y","y","g","y","g","g"] },
-  { n:54, name:"Crown 2", alg:"r U r' U R U' R' U R U' R' r U' r'", cat:"l-shape", twoLook:false,
-    face:["g","g","y","g","y","y","g","g","y"] },
-  { n:55, name:"Highway", alg:"R U2 R2 U' R U' R' U2 F R F'", cat:"corners", twoLook:false,
-    face:["y","y","y","g","y","g","y","y","y"] },
-  { n:56, name:"Streetlights", alg:"r U r' U R U' R' U R U' R' r U' r'", cat:"corners", twoLook:false,
-    face:["y","y","y","g","y","y","y","y","g"] },
-  { n:57, name:"OLL Skip (Solved)", alg:"—", cat:"cross", twoLook:true,
-    face:["y","y","y","y","y","y","y","y","y"] },
+  { n:47, name:"OLL 47 (Anti-Breakneck)", alg:"F' L' U' L U L' U' L U F", cat:"l-shape", twoLook:false },
+  { n:48, name:"OLL 48 (Breakneck)", alg:"F R U R' U' R U R' U' F'", cat:"l-shape", twoLook:false },
+  { n:49, name:"OLL 49 (Right Back Squeezy)", alg:"r U' r2 U r2 U r2 U' r", cat:"l-shape", twoLook:false },
+  { n:50, name:"OLL 50 (Right Front Squeezy)", alg:"r' U r2 U' r2 U' r2 U r'", cat:"l-shape", twoLook:false },
+  { n:51, name:"OLL 51 (Bottlecap)", alg:"f R U R' U' R U R' U' f'", cat:"line", twoLook:false },
+  { n:52, name:"OLL 52 (Rice Cooker)", alg:"R U R' U R U' B U' B' R'", cat:"line", twoLook:false },
+  { n:53, name:"OLL 53 (Frying Pan)", alg:"r' U' R U' R' U R U' R' U2 r", cat:"l-shape", twoLook:false },
+  { n:54, name:"OLL 54 (Anti-Frying Pan)", alg:"r U R' U R U' R' U R U2 r'", cat:"l-shape", twoLook:false },
+
+  { n:55, name:"OLL 55 (Highway)", alg:"R U2 R2 U' R U' R' U2 F R F'", cat:"line", twoLook:false },
+  { n:56, name:"OLL 56 (Streetlights)", alg:"r U r' U R U' R' U R U' R' r U' r'", cat:"line", twoLook:false },
+
+  { n:57, name:"OLL 57 (Mummy / H)", alg:"R U R' U' M' U R U' r'", cat:"corners", twoLook:false },
 ];
 
-// ===== PLL DATA =====
 const pllData = [
-  // Edge-only
-  { n:1, name:"Ua-Perm", alg:"R U' R U R U R U' R' U' R2", cat:"edges", twoLook:true,
-    desc:"Цикл 3 рёбер по часовой", prob:"1/18" },
-  { n:2, name:"Ub-Perm", alg:"R2 U R U R' U' R' U' R' U R'", cat:"edges", twoLook:true,
-    desc:"Цикл 3 рёбер против часовой", prob:"1/18" },
-  { n:3, name:"Z-Perm", alg:"M2 U M2 U M' U2 M2 U2 M' U2", cat:"edges", twoLook:true,
-    desc:"Два диагональных обмена рёбер", prob:"1/36" },
-  { n:4, name:"H-Perm", alg:"M2 U M2 U2 M2 U M2", cat:"edges", twoLook:true,
-    desc:"Два параллельных обмена рёбер", prob:"1/72" },
+  { n:1, name:"Ua-Perm", alg:"R U' R U R U R U' R' U' R2", cat:"edges", twoLook:true, desc:"Цикл 3 рёбер (против часовой спереди)", prob:"1/18" },
+  { n:2, name:"Ub-Perm", alg:"R2 U R U R' U' R' U' R' U R'", cat:"edges", twoLook:true, desc:"Цикл 3 рёбер (по часовой спереди)", prob:"1/18" },
+  { n:3, name:"Z-Perm", alg:"M2 U M2 U M' U2 M2 U2 M' U2", cat:"edges", twoLook:true, desc:"Обмен 2 пар соседних рёбер", prob:"1/36" },
+  { n:4, name:"H-Perm", alg:"M2 U M2 U2 M2 U M2", cat:"edges", twoLook:true, desc:"Обмен противоположных рёбер", prob:"1/72" },
 
-  // Corner-only
-  { n:5, name:"Aa-Perm", alg:"x R' U R' D2 R U' R' D2 R2 x'", cat:"corners", twoLook:true,
-    desc:"Цикл 3 углов по часовой", prob:"1/18" },
-  { n:6, name:"Ab-Perm", alg:"x R2 D2 R U R' D2 R U' R x'", cat:"corners", twoLook:true,
-    desc:"Цикл 3 углов против часовой", prob:"1/18" },
-  { n:7, name:"E-Perm", alg:"x' R U' R' D R U R' D' R U R' D R U' R' D' x", cat:"corners", twoLook:false,
-    desc:"Два диагональных обмена углов", prob:"1/36" },
+  { n:5, name:"Aa-Perm", alg:"x R' U R' D2 R U' R' D2 R2 x'", cat:"corners", twoLook:true, desc:"Цикл 3 углов по часовой", prob:"1/18" },
+  { n:6, name:"Ab-Perm", alg:"x R2 D2 R U R' D2 R U' R x'", cat:"corners", twoLook:true, desc:"Цикл 3 углов против часовой", prob:"1/18" },
+  { n:7, name:"E-Perm", alg:"x' R U' R' D R U R' D' R U R' D R U' R' D' x", cat:"corners", twoLook:true, desc:"Двойной обмен углов (спереди-сзади)", prob:"1/36" },
 
-  // Both edges and corners
-  { n:8, name:"T-Perm", alg:"R U R' U' R' F R2 U' R' U' R U R' F'", cat:"both", twoLook:false,
-    desc:"Обмен 2 углов + 2 рёбер (смежных)", prob:"1/18" },
-  { n:9, name:"F-Perm", alg:"R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", cat:"both", twoLook:false,
-    desc:"Обмен 2 углов + 2 рёбер (диагональный)", prob:"1/18" },
-  { n:10, name:"Ja-Perm", alg:"x R2 F R F' R U2 r' U r U2 x'", cat:"both", twoLook:false,
-    desc:"Смежный обмен (правый)", prob:"1/18" },
-  { n:11, name:"Jb-Perm", alg:"R U R' F' R U R' U' R' F R2 U' R' U'", cat:"both", twoLook:false,
-    desc:"Смежный обмен (левый)", prob:"1/18" },
-  { n:12, name:"Ra-Perm", alg:"R U' R' U' R U R D R' U' R D' R' U2 R' U'", cat:"both", twoLook:false,
-    desc:"Комбинированная перестановка A", prob:"1/18" },
-  { n:13, name:"Rb-Perm", alg:"R' U2 R U2 R' F R U R' U' R' F' R2 U'", cat:"both", twoLook:false,
-    desc:"Комбинированная перестановка B", prob:"1/18" },
-  { n:14, name:"Y-Perm", alg:"F R U' R' U' R U R' F' R U R' U' R' F R F'", cat:"both", twoLook:false,
-    desc:"Диагональный обмен углов + рёбер", prob:"1/18" },
-  { n:15, name:"V-Perm", alg:"R' U R' U' y R' F' R2 U' R' U R' F R F", cat:"both", twoLook:false,
-    desc:"V-образная перестановка", prob:"1/18" },
-  { n:16, name:"Na-Perm", alg:"R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", cat:"both", twoLook:false,
-    desc:"Обмен диагональных углов + соседних рёбер", prob:"1/72" },
-  { n:17, name:"Nb-Perm", alg:"R' U R U' R' F' U' F R U R' F R' F' R U' R", cat:"both", twoLook:false,
-    desc:"Обмен диагональных углов + соседних рёбер (зеркало)", prob:"1/72" },
-  { n:18, name:"Ga-Perm", alg:"R2 U R' U R' U' R U' R2 U' D R' U R D'", cat:"both", twoLook:false,
-    desc:"G-перестановка A", prob:"1/18" },
-  { n:19, name:"Gb-Perm", alg:"R' U' R U D' R2 U R' U R U' R U' R2 D", cat:"both", twoLook:false,
-    desc:"G-перестановка B", prob:"1/18" },
-  { n:20, name:"Gc-Perm", alg:"R2 U' R U' R U R' U R2 U D' R U' R' D", cat:"both", twoLook:false,
-    desc:"G-перестановка C", prob:"1/18" },
-  { n:21, name:"Gd-Perm", alg:"R U R' U' D R2 U' R U' R' U R' U R2 D'", cat:"both", twoLook:false,
-    desc:"G-перестановка D", prob:"1/18" },
+  { n:8, name:"T-Perm", alg:"R U R' U' R' F R2 U' R' U' R U R' F'", cat:"both", twoLook:false, desc:"Обмен правых углов + лево/право рёбер", prob:"1/18" },
+  { n:9, name:"F-Perm", alg:"R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", cat:"both", twoLook:false, desc:"Обмен правых углов + перед/зад рёбер", prob:"1/18" },
+  { n:10, name:"Ja-Perm", alg:"x R2 F R F' R U2 r' U r U2 x'", cat:"both", twoLook:false, desc:"Блок слева + обмен правого угла и ребра", prob:"1/18" },
+  { n:11, name:"Jb-Perm", alg:"R U R' F' R U R' U' R' F R2 U' R' U'", cat:"both", twoLook:false, desc:"Блок слева + обмен перед/право рёбер", prob:"1/18" },
+  { n:12, name:"Ra-Perm", alg:"R U' R' U' R U R D R' U' R D' R' U2 R' U'", cat:"both", twoLook:false, desc:"Фары слева + обмен правых углов", prob:"1/18" },
+  { n:13, name:"Rb-Perm", alg:"R' U2 R U2 R' F R U R' U' R' F' R2 U'", cat:"both", twoLook:false, desc:"Фары справа + обмен задних углов", prob:"1/18" },
+  { n:14, name:"Y-Perm", alg:"F R U' R' U' R U R' F' R U R' U' R' F R F'", cat:"both", twoLook:false, desc:"Диагональный обмен углов + верх/лево рёбер", prob:"1/18" },
+  { n:15, name:"V-Perm", alg:"R' U R' U' y R' F' R2 U' R' U R' F R F", cat:"both", twoLook:false, desc:"Блок спереди-слева + диагональный обмен", prob:"1/18" },
+  { n:16, name:"Na-Perm", alg:"R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", cat:"both", twoLook:false, desc:"4 блока 1×2, диагональный обмен N-a", prob:"1/72" },
+  { n:17, name:"Nb-Perm", alg:"R' U R U' R' F' U' F R U R' F R' F' R U' R", cat:"both", twoLook:false, desc:"4 блока 1×2, диагональный обмен N-b", prob:"1/72" },
+  { n:18, name:"Ga-Perm", alg:"R2 U R' U R' U' R U' R2 U' D R' U R D'", cat:"both", twoLook:false, desc:"Фары слева + блок спереди-справа", prob:"1/18" },
+  { n:19, name:"Gb-Perm", alg:"R' U' R U D' R2 U R' U R U' R U' R2 D", cat:"both", twoLook:false, desc:"Фары слева + блок сзади-справа", prob:"1/18" },
+  { n:20, name:"Gc-Perm", alg:"R2 U' R U' R U R' U R2 U D' R U' R' D", cat:"both", twoLook:false, desc:"Фары слева + блок спереди-слева", prob:"1/18" },
+  { n:21, name:"Gd-Perm", alg:"R U R' U' D R2 U' R U' R' U R' U R2 D'", cat:"both", twoLook:false, desc:"Фары слева + блок сзади-слева", prob:"1/18" },
 ];
 
-// ===== RENDER FUNCTIONS =====
+// ===== COLOR PALETTE =====
+const COL = {
+  y: '#ffd32a',
+  w: '#f8fafc',
+  gr: '#22c55e',
+  r: '#ef4444',
+  b: '#3b82f6',
+  o: '#f59e0b',
+  dim: '#3c3c4c',
+  dimSide: '#272734',
+  centerDim: '#6d6124'
+};
 
-function renderCubeFace(faceArr) {
-  if (!faceArr) return '';
-  let html = '<div class="cube-diagram"><div class="cube-face">';
-  faceArr.forEach(c => {
-    html += `<div class="cube-cell ${c}"></div>`;
+// ===== DIAGRAM RENDERERS =====
+
+// 1. OLL Diagram: 3x3 U face + 12 side stickers
+function renderOLLDiagram(alg) {
+  const s = CubeSim.stateForAlg(alg);
+  const sz = 28, gap = 3, pad = 16; // 16px margin for side bars
+  const cellStep = sz + gap;
+  const total = pad * 2 + 3 * sz + 2 * gap; // 16+84+6+16 = 122
+
+  let rects = '';
+  // Top 3x3 U grid
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const idx = r * 3 + c;
+      const isY = s[idx] === 'y';
+      const x = pad + c * cellStep;
+      const y = pad + r * cellStep;
+      rects += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="4" fill="${isY ? COL.y : COL.dim}" stroke="rgba(0,0,0,0.4)" stroke-width="1"/>`;
+    }
+  }
+
+  // 12 side stickers: B(47,46,45), R(11,10,9), F(18,19,20), L(36,37,38)
+  const barThick = 8;
+  const sideColor = idx => s[idx] === 'y' ? COL.y : COL.dimSide;
+  const sideStroke = idx => s[idx] === 'y' ? '#fff3a1' : 'rgba(255,255,255,0.06)';
+
+  // Top bar (B)
+  [47, 46, 45].forEach((idx, c) => {
+    const x = pad + c * cellStep;
+    const y = pad - barThick - 4;
+    rects += `<rect x="${x}" y="${y}" width="${sz}" height="${barThick}" rx="3" fill="${sideColor(idx)}" stroke="${sideStroke(idx)}" stroke-width="0.8"/>`;
   });
-  html += '</div></div>';
-  return html;
+  // Bottom bar (F)
+  [18, 19, 20].forEach((idx, c) => {
+    const x = pad + c * cellStep;
+    const y = pad + 3 * sz + 2 * gap + 4;
+    rects += `<rect x="${x}" y="${y}" width="${sz}" height="${barThick}" rx="3" fill="${sideColor(idx)}" stroke="${sideStroke(idx)}" stroke-width="0.8"/>`;
+  });
+  // Left bar (L)
+  [36, 37, 38].forEach((idx, r) => {
+    const x = pad - barThick - 4;
+    const y = pad + r * cellStep;
+    rects += `<rect x="${x}" y="${y}" width="${barThick}" height="${sz}" rx="3" fill="${sideColor(idx)}" stroke="${sideStroke(idx)}" stroke-width="0.8"/>`;
+  });
+  // Right bar (R)
+  [11, 10, 9].forEach((idx, r) => {
+    const x = pad + 3 * sz + 2 * gap + 4;
+    const y = pad + r * cellStep;
+    rects += `<rect x="${x}" y="${y}" width="${barThick}" height="${sz}" rx="3" fill="${sideColor(idx)}" stroke="${sideStroke(idx)}" stroke-width="0.8"/>`;
+  });
+
+  return `<div class="cube-diagram"><svg width="124" height="124" viewBox="0 0 ${total} ${total}">${rects}</svg></div>`;
 }
 
+// 2. PLL Diagram: Yellow 3x3 + colored 12 side stickers + permutation arrows
+function renderPLLDiagram(alg) {
+  const s = CubeSim.stateForAlg(alg);
+  const sz = 28, gap = 3, pad = 16;
+  const cellStep = sz + gap;
+  const total = pad * 2 + 3 * sz + 2 * gap; // 122
+
+  let svg = '';
+  // Yellow 3x3 U face
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const x = pad + c * cellStep;
+      const y = pad + r * cellStep;
+      svg += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="4" fill="${COL.y}" stroke="rgba(0,0,0,0.28)" stroke-width="1"/>`;
+    }
+  }
+
+  // Colored side bars
+  const barThick = 9;
+  [47, 46, 45].forEach((idx, c) => {
+    svg += `<rect x="${pad + c * cellStep}" y="${pad - barThick - 4}" width="${sz}" height="${barThick}" rx="3" fill="${COL[s[idx]]}"/>`;
+  });
+  [18, 19, 20].forEach((idx, c) => {
+    svg += `<rect x="${pad + c * cellStep}" y="${pad + 3 * sz + 2 * gap + 4}" width="${sz}" height="${barThick}" rx="3" fill="${COL[s[idx]]}"/>`;
+  });
+  [36, 37, 38].forEach((idx, r) => {
+    svg += `<rect x="${pad - barThick - 4}" y="${pad + r * cellStep}" width="${barThick}" height="${sz}" rx="3" fill="${COL[s[idx]]}"/>`;
+  });
+  [11, 10, 9].forEach((idx, r) => {
+    svg += `<rect x="${pad + 3 * sz + 2 * gap + 4}" y="${pad + r * cellStep}" width="${barThick}" height="${sz}" rx="3" fill="${COL[s[idx]]}"/>`;
+  });
+
+  // Compute permutation arrows with optimal AUF
+  const cornerTarget = { 'ob': 0, 'br': 1, 'rgr': 2, 'gro': 3 };
+  const edgeTarget = { 'b': 0, 'r': 1, 'gr': 2, 'o': 3 };
+  const curC = [
+    cornerTarget[s[36] + s[47]],
+    cornerTarget[s[45] + s[11]],
+    cornerTarget[s[9] + s[20]],
+    cornerTarget[s[18] + s[38]],
+  ];
+  const curE = [
+    edgeTarget[s[46]],
+    edgeTarget[s[10]],
+    edgeTarget[s[19]],
+    edgeTarget[s[37]],
+  ];
+
+  let best = null;
+  for (let auf = 0; auf < 4; auf++) {
+    const mappedC = curC.map(t => (t + auf) % 4);
+    const mappedE = curE.map(t => (t + auf) % 4);
+    const fixedC = mappedC.filter((t, i) => t === i).length;
+    const fixedE = mappedE.filter((t, i) => t === i).length;
+    const score = (fixedC + fixedE) * 10 + (fixedC === 1 && fixedE === 1 ? 5 : 0) + (auf === 0 ? 1 : 0);
+    if (!best || score > best.score) best = { auf, score, mappedC, mappedE };
+  }
+
+  const centerOf = (r, c) => ({
+    x: pad + c * cellStep + sz / 2,
+    y: pad + r * cellStep + sz / 2
+  });
+  const cornerPts = [centerOf(0, 0), centerOf(0, 2), centerOf(2, 2), centerOf(2, 0)];
+  const edgePts = [centerOf(0, 1), centerOf(1, 2), centerOf(2, 1), centerOf(1, 0)];
+
+  function drawArrows(mapped, pts, color, markerId) {
+    let out = '';
+    const handledPairs = new Set();
+    for (let i = 0; i < 4; i++) {
+      const t = mapped[i];
+      if (t === i) continue;
+      const isTwoSwap = mapped[t] === i;
+      const pairKey = [Math.min(i, t), Math.max(i, t)].join('-');
+      if (isTwoSwap && handledPairs.has(pairKey)) continue;
+      if (isTwoSwap) handledPairs.add(pairKey);
+
+      const p1 = pts[i], p2 = pts[t];
+      const dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const trimStart = isTwoSwap ? 7 : 5;
+      const trimEnd = 7;
+      const x1 = p1.x + ux * trimStart;
+      const y1 = p1.y + uy * trimStart;
+      const x2 = p2.x - ux * trimEnd;
+      const y2 = p2.y - uy * trimEnd;
+
+      const markerStart = isTwoSwap ? ` marker-start="url(#${markerId}-start)"` : '';
+      out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="2.6" stroke-linecap="round"${markerStart} marker-end="url(#${markerId}-end)"/>`;
+    }
+    return out;
+  }
+
+  const defs = `
+    <defs>
+      <marker id="c-end" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"/>
+      </marker>
+      <marker id="c-start" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+        <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#111827"/>
+      </marker>
+      <marker id="e-end" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+      </marker>
+      <marker id="e-start" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+        <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#1d4ed8"/>
+      </marker>
+    </defs>`;
+
+  svg += drawArrows(best.mappedC, cornerPts, '#111827', 'c');
+  svg += drawArrows(best.mappedE, edgePts, '#1d4ed8', 'e');
+
+  return `<div class="cube-diagram"><svg width="124" height="124" viewBox="0 0 ${total} ${total}">${defs}${svg}</svg></div>`;
+}
+
+// 3. Isometric 3D SVG Cube for F2L and Cross
+function renderIsoCube(s, mode) {
+  // Isometric axes from top-front-right vertex O = (70, 74)
+  const Ox = 70, Oy = 74;
+  const vecL = { x: -16.5, y: -9.5 };
+  const vecR = { x: 16.5, y: -9.5 };
+  const vecD = { x: 0, y: 19 };
+
+  const pt = (l, r, d) => `${(Ox + l * vecL.x + r * vecR.x + d * vecD.x).toFixed(1)},${(Oy + l * vecL.y + r * vecR.y + d * vecD.y).toFixed(1)}`;
+  const poly = (pts, fill, stroke = '#111118', sw = 1.4) =>
+    `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-linejoin="round" stroke-width="${sw}"/>`;
+
+  // Identify target pieces to highlight
+  // For F2L: White-Green-Red corner and Green-Red edge!
+  const cornerGroups = [
+    [8, 20, 9], [6, 38, 18], [0, 47, 36], [2, 11, 45],
+    [29, 26, 15], [27, 24, 44], [35, 17, 51], [33, 42, 53]
+  ];
+  const edgeGroups = [
+    [7, 19], [5, 10], [1, 46], [3, 37],
+    [23, 12], [21, 41], [14, 48], [39, 50],
+    [28, 25], [30, 16], [32, 52], [34, 43]
+  ];
+
+  const highlightIdx = new Set();
+  if (mode === 'f2l') {
+    for (const g of cornerGroups) {
+      if (g.map(i => s[i]).sort().join(',') === 'gr,r,w') g.forEach(i => highlightIdx.add(i));
+    }
+    for (const g of edgeGroups) {
+      if (g.map(i => s[i]).sort().join(',') === 'gr,r') g.forEach(i => highlightIdx.add(i));
+    }
+  } else if (mode === 'cross') {
+    for (const g of edgeGroups) {
+      const cols = g.map(i => s[i]).sort().join(',');
+      if (cols === 'gr,w' || cols === 'r,w' || cols === 'b,w' || cols === 'o,w') {
+        g.forEach(i => highlightIdx.add(i));
+      }
+    }
+  }
+
+  function stickerColor(idx) {
+    if (highlightIdx.has(idx)) return COL[s[idx]];
+    if (mode === 'f2l') {
+      // Centers & solved bottom 2 layers (excluding FR slot) stay colored
+      if (idx === 4) return COL.centerDim;
+      if ([21, 22, 24, 25].includes(idx)) return COL.gr;
+      if ([13, 14, 16, 17].includes(idx)) return COL.r;
+      return COL.dim;
+    }
+    if (mode === 'cross') {
+      if (idx === 4) return COL.centerDim;
+      if (idx === 22) return COL.gr;
+      if (idx === 13) return COL.r;
+      return COL.dim;
+    }
+    return COL[s[idx]];
+  }
+
+  let out = '';
+
+  // U Face (0..8)
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const idx = r * 3 + c;
+      const p1 = pt(3 - c, 3 - r, 0);
+      const p2 = pt(2 - c, 3 - r, 0);
+      const p3 = pt(2 - c, 2 - r, 0);
+      const p4 = pt(3 - c, 2 - r, 0);
+      out += poly([p1, p2, p3, p4], stickerColor(idx));
+    }
+  }
+
+  // F Face (18..26)
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const idx = 18 + r * 3 + c;
+      const p1 = pt(3 - c, 0, r);
+      const p2 = pt(2 - c, 0, r);
+      const p3 = pt(2 - c, 0, r + 1);
+      const p4 = pt(3 - c, 0, r + 1);
+      out += poly([p1, p2, p3, p4], stickerColor(idx));
+    }
+  }
+
+  // R Face (9..17)
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const idx = 9 + r * 3 + c;
+      const p1 = pt(0, c, r);
+      const p2 = pt(0, c + 1, r);
+      const p3 = pt(0, c + 1, r + 1);
+      const p4 = pt(0, c, r + 1);
+      out += poly([p1, p2, p3, p4], stickerColor(idx));
+    }
+  }
+
+  // Side-sticker helper flaps on back/left edges of U when target piece sits at UB(1,46) or UL(3,37)
+  if (mode === 'f2l') {
+    if (highlightIdx.has(46)) {
+      // UB edge B sticker (46) above U[1] (c=1..2, r=0 => l=2..1, r=3)
+      const f1 = `${(Ox + 2*vecL.x + 3*vecR.x).toFixed(1)},${(Oy + 2*vecL.y + 3*vecR.y - 2).toFixed(1)}`;
+      const f2 = `${(Ox + 1*vecL.x + 3*vecR.x).toFixed(1)},${(Oy + 1*vecL.y + 3*vecR.y - 2).toFixed(1)}`;
+      const f3 = `${(Ox + 1*vecL.x + 3*vecR.x).toFixed(1)},${(Oy + 1*vecL.y + 3*vecR.y - 9).toFixed(1)}`;
+      const f4 = `${(Ox + 2*vecL.x + 3*vecR.x).toFixed(1)},${(Oy + 2*vecL.y + 3*vecR.y - 9).toFixed(1)}`;
+      out += poly([f1, f2, f3, f4], COL[s[46]], '#111118', 1.2);
+    }
+    if (highlightIdx.has(37)) {
+      // UL edge L sticker (37) beside U[3] (c=0, r=1..2 => l=3, r=2..1)
+      const f1 = `${(Ox + 3*vecL.x + 2*vecR.x).toFixed(1)},${(Oy + 3*vecL.y + 2*vecR.y - 2).toFixed(1)}`;
+      const f2 = `${(Ox + 3*vecL.x + 1*vecR.x).toFixed(1)},${(Oy + 3*vecL.y + 1*vecR.y - 2).toFixed(1)}`;
+      const f3 = `${(Ox + 3*vecL.x + 1*vecR.x).toFixed(1)},${(Oy + 3*vecL.y + 1*vecR.y - 9).toFixed(1)}`;
+      const f4 = `${(Ox + 3*vecL.x + 2*vecR.x).toFixed(1)},${(Oy + 3*vecL.y + 2*vecR.y - 9).toFixed(1)}`;
+      out += poly([f1, f2, f3, f4], COL[s[37]], '#111118', 1.2);
+    }
+  }
+
+  return `<div class="cube-diagram"><svg width="140" height="140" viewBox="0 0 140 140">${out}</svg></div>`;
+}
+
+// ===== HELPERS & RENDER =====
 function formatAlg(alg) {
-  if (alg === '—') return '—';
+  if (!alg || alg === '—') return '—';
   return alg.split(' ').map(m => `<span class="move">${m}</span>`).join(' ');
+}
+
+function copyAlg(el, text) {
+  if (!navigator.clipboard) return;
+  navigator.clipboard.writeText(text).then(() => {
+    const badge = el.parentElement.querySelector('.copy-badge');
+    if (badge) {
+      const old = badge.textContent;
+      badge.textContent = '✓';
+      badge.style.color = '#2ecc71';
+      setTimeout(() => { badge.textContent = old; badge.style.color = ''; }, 1200);
+    }
+  });
+}
+
+function renderAlgBox(alg) {
+  const safeAlg = alg.replace(/'/g, "\\'");
+  return `
+    <div class="alg-text-wrap">
+      <div class="alg-text" onclick="copyAlg(this, '${safeAlg}')" title="Нажмите, чтобы скопировать">${formatAlg(alg)}</div>
+      <span class="copy-badge">📋</span>
+    </div>`;
+}
+
+function renderCross() {
+  const grid = document.getElementById('cross-grid');
+  grid.innerHTML = crossData.map(item => {
+    const s = item.setupAlg ? CubeSim.stateForAlg(item.setupAlg) : CubeSim.createSolved();
+    return `
+      <div class="alg-card">
+        <div class="alg-card-header">
+          <span class="alg-number cross-num">${item.n}</span>
+          <span class="alg-name">${item.name}</span>
+        </div>
+        ${renderIsoCube(s, 'cross')}
+        <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:12px">${item.desc}</p>
+        ${renderAlgBox(item.alg)}
+      </div>`;
+  }).join('');
 }
 
 function renderF2L() {
   const grid = document.getElementById('f2l-grid');
-  grid.innerHTML = f2lData.map(item => `
-    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name}" data-alg="${item.alg}">
-      <div class="alg-card-header">
-        <span class="alg-number f2l-num">${item.n}</span>
-        <span class="alg-name">${item.name}</span>
-      </div>
-      <div class="alg-text">${formatAlg(item.alg)}</div>
-    </div>
-  `).join('');
+  grid.innerHTML = f2lData.map(item => {
+    const s = CubeSim.stateForAlg(item.alg);
+    return `
+      <div class="alg-card" data-cat="${item.cat}" data-name="F2L ${item.n} ${item.name}" data-alg="${item.alg}">
+        <div class="alg-card-header">
+          <span class="alg-number f2l-num">${item.n}</span>
+          <span class="alg-name">${item.name}</span>
+        </div>
+        ${renderIsoCube(s, 'f2l')}
+        ${renderAlgBox(item.alg)}
+      </div>`;
+  }).join('');
 }
 
 function renderOLL() {
   const grid = document.getElementById('oll-grid');
   grid.innerHTML = ollData.map(item => `
-    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name} OLL ${item.n}" data-alg="${item.alg}" data-2look="${item.twoLook}">
+    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name}" data-alg="${item.alg}" data-2look="${item.twoLook}">
       <div class="alg-card-header">
         <span class="alg-number oll-num">${item.n}</span>
         <span class="alg-name">${item.name}</span>
-        ${item.twoLook ? '<span class="alg-probability" style="background:rgba(241,196,15,0.15);color:var(--oll-color)">2-Look</span>' : ''}
+        ${item.twoLook ? '<span class="alg-probability" style="background:rgba(241,196,15,0.16);color:var(--oll-color)">2-Look</span>' : ''}
       </div>
-      ${renderCubeFace(item.face)}
-      <div class="alg-text">${formatAlg(item.alg)}</div>
-    </div>
-  `).join('');
+      ${renderOLLDiagram(item.alg)}
+      ${renderAlgBox(item.alg)}
+    </div>`).join('');
 }
 
 function renderPLL() {
   const grid = document.getElementById('pll-grid');
   grid.innerHTML = pllData.map(item => `
-    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name}" data-alg="${item.alg}" data-2look="${item.twoLook}">
+    <div class="alg-card" data-cat="${item.cat}" data-name="${item.name} ${item.desc}" data-alg="${item.alg}" data-2look="${item.twoLook}">
       <div class="alg-card-header">
         <span class="alg-number pll-num">${item.n}</span>
         <span class="alg-name">${item.name}</span>
-        <span class="alg-probability">${item.prob}</span>
+        ${item.twoLook ? '<span class="alg-probability" style="background:rgba(231,76,60,0.16);color:var(--pll-color)">2-Look</span>' : ''}
+        <span class="alg-probability" style="${item.twoLook ? 'margin-left:4px' : ''}">${item.prob}</span>
       </div>
-      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:10px">${item.desc}</p>
-      ${item.twoLook ? '<span class="alg-probability" style="background:rgba(231,76,60,0.15);color:var(--pll-color);display:inline-block;margin-bottom:10px">2-Look</span>' : ''}
-      <div class="alg-text">${formatAlg(item.alg)}</div>
-    </div>
-  `).join('');
+      ${renderPLLDiagram(item.alg)}
+      <p style="color:var(--text-muted);font-size:0.84rem;margin-bottom:10px;text-align:center">${item.desc}</p>
+      ${renderAlgBox(item.alg)}
+    </div>`).join('');
 }
 
-// ===== FILTER FUNCTIONS =====
+// ===== FILTERS (combined category + search) =====
+const activeCategory = { f2l: 'all', oll: 'all', pll: 'all' };
 
-function filterF2L(cat, btn) {
-  document.querySelectorAll('#f2l .filter-btn').forEach(b => b.classList.remove('active'));
+function setCategory(section, cat, btn) {
+  activeCategory[section] = cat;
+  document.querySelectorAll(`#${section} .filter-btn`).forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('#f2l-grid .alg-card').forEach(card => {
-    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-  });
+  applyFilters(section);
 }
 
-function filterOLL(cat, btn) {
-  document.querySelectorAll('#oll .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('#oll-grid .alg-card').forEach(card => {
-    if (cat === 'all') { card.style.display = ''; return; }
-    if (cat === '2look') { card.style.display = card.dataset['2look'] === 'true' ? '' : 'none'; return; }
-    card.style.display = card.dataset.cat === cat ? '' : 'none';
-  });
-}
+function applyFilters(section) {
+  const cat = activeCategory[section];
+  const query = (document.getElementById(`${section}-search`)?.value || '').trim().toLowerCase();
+  const grid = document.getElementById(`${section}-grid`);
+  let visible = 0;
 
-function filterPLL(cat, btn) {
-  document.querySelectorAll('#pll .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('#pll-grid .alg-card').forEach(card => {
-    if (cat === 'all') { card.style.display = ''; return; }
-    if (cat === '2look') { card.style.display = card.dataset['2look'] === 'true' ? '' : 'none'; return; }
-    card.style.display = card.dataset.cat === cat ? '' : 'none';
-  });
-}
-
-function filterAlgs(section, query) {
-  const q = query.toLowerCase();
-  document.querySelectorAll(`#${section}-grid .alg-card`).forEach(card => {
+  grid.querySelectorAll('.alg-card').forEach(card => {
+    const catMatch =
+      cat === 'all' ||
+      (cat === '2look' ? card.dataset['2look'] === 'true' : card.dataset.cat === cat);
     const name = (card.dataset.name || '').toLowerCase();
     const alg = (card.dataset.alg || '').toLowerCase();
-    card.style.display = (name.includes(q) || alg.includes(q)) ? '' : 'none';
+    const searchMatch = !query || name.includes(query) || alg.includes(query);
+
+    const show = catMatch && searchMatch;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
   });
+
+  let empty = grid.querySelector('.empty-state');
+  if (visible === 0) {
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = 'Ничего не найдено. Попробуйте изменить фильтр или поисковый запрос.';
+      grid.appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
 }
 
 // ===== INIT =====
+renderCross();
 renderF2L();
 renderOLL();
 renderPLL();
